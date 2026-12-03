@@ -145,7 +145,7 @@ html[data-site="dr-shine-bahrain"] {
 [data-site="dr-shine-bahrain"] .menu__head { padding-top: 12px; }
 
 /* hero: full photo, headline over a graphite veil, always readable */
-[data-site="dr-shine-bahrain"] .hero__shade { background: linear-gradient(0deg, rgba(23,25,28,.86), rgba(23,25,28,.35) 70%, rgba(23,25,28,.2)); }
+[data-site="dr-shine-bahrain"] .hero__shade { background: none; opacity: 0; }
 [data-site="dr-shine-bahrain"] .hero .hero__headline,
 [data-site="dr-shine-bahrain"] .hero .hero__intro { color: #fff; opacity: 1; visibility: visible; }
 [data-site="dr-shine-bahrain"] .hero .btn--ghost { border-color: #fff; color: #fff; }
@@ -178,25 +178,126 @@ html[data-site="dr-shine-bahrain"] {
 [data-site="dr-shine-bahrain"] .story { padding-block: clamp(56px, 8vw, 96px); }
 [data-site="dr-shine-bahrain"] .proof { padding-block: clamp(48px, 6vw, 80px); }
 
-/* visit: darker veil, light ink, isolated LTR numbers */
-[data-site="dr-shine-bahrain"] .visit__bg { opacity: .55; }
-[data-site="dr-shine-bahrain"] .visit__shade { background: rgba(23,25,28,.82); }
-[data-site="dr-shine-bahrain"] .visit,
-[data-site="dr-shine-bahrain"] .visit__title,
-[data-site="dr-shine-bahrain"] .visit .hours,
-[data-site="dr-shine-bahrain"] .visit .contact { color: #fff; }
-[data-site="dr-shine-bahrain"] .visit .muted,
-[data-site="dr-shine-bahrain"] .visit__cols h3,
-[data-site="dr-shine-bahrain"] .visit__cols dt { color: #E4E7EA; font-size: 1rem; }
-[data-site="dr-shine-bahrain"] .visit__title { line-height: 1.5; padding-bottom: 22px; overflow: visible; }
-[data-site="dr-shine-bahrain"] .visit .wa { color: var(--sign); }
-[data-site="dr-shine-bahrain"] .phone,
-[data-site="dr-shine-bahrain"] .visit address,
-[data-site="dr-shine-bahrain"] .ltr { direction: ltr; unicode-bidi: isolate; text-align: start; }
-[data-site="dr-shine-bahrain"] .visit address { direction: rtl; text-align: right; unicode-bidi: plaintext; }
-[data-site="dr-shine-bahrain"] .photo__badge { inset-block-end: 10px; z-index: 3; }
-
 /* touch targets and preview bar */
 [data-site="dr-shine-bahrain"] .nav-btn,
 [data-site="dr-shine-bahrain"] .header-call { min-height: 44px; display: inline-flex; align-items: center; }
 [data-site="dr-shine-bahrain"] .preview-bar { font-size: 13px; line-height: 1.6; }
+
+/* ---------- round 3 ---------- */
+/* hero: no full-photo overlay; a dark scrim sits only behind the text block */
+[data-site="dr-shine-bahrain"] .hero__media::after,
+[data-site="dr-shine-bahrain"] .hero__media::before { content: none; }
+[data-site="dr-shine-bahrain"] .hero__media { filter: none; opacity: 1; }
+[data-site="dr-shine-bahrain"] .hero__content { position: relative; z-index: 3; }
+[data-site="dr-shine-bahrain"] .hero__content::before {
+  content: ""; position: absolute; z-index: -1; inset: -28px -24px;
+  background: linear-gradient(0deg, rgba(14,16,18,.88), rgba(14,16,18,.7) 65%, rgba(14,16,18,.35));
+  border-radius: 4px;
+}
+[data-site="dr-shine-bahrain"] .hero .hero__headline,
+[data-site="dr-shine-bahrain"] .hero .hero__intro,
+[data-site="dr-shine-bahrain"] .hero .hero__rating,
+[data-site="dr-shine-bahrain"] .hero .hero__rating * { color: #fff; }
+[data-site="dr-shine-bahrain"] .hero .btn--glow { color: #16160F; }
+[data-site="dr-shine-bahrain"] .hero .btn--ghost { border-color: #fff; color: #fff; background: rgba(14,16,18,.55); }
+
+/* visit: solid dark panel, white text, photo as a separate framed block */
+[data-site="dr-shine-bahrain"] .visit {
+  background: #17191C; color: #fff; min-height: 0;
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px); align-items: center;
+  padding: calc(var(--grate-h, 18px) + clamp(40px, 6vw, 80px)) var(--gutter, 24px) clamp(48px, 6vw, 88px);
+}
+[data-site="dr-shine-bahrain"] .visit__shade,
+[data-site="dr-shine-bahrain"] .visit > .visit__badge { display: none; }
+[data-site="dr-shine-bahrain"] .visit__bg {
+  position: relative; inset: auto; grid-column: 2; grid-row: 1; transform: none !important;
+  opacity: 1; height: auto; width: 100%; max-width: 520px; justify-self: center;
+  border: 8px solid var(--sign); background: var(--sign); overflow: hidden;
+}
+[data-site="dr-shine-bahrain"] .visit__bg .photo { margin: 0; position: relative; aspect-ratio: 4 / 3; }
+[data-site="dr-shine-bahrain"] .visit__bg img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 1; filter: none; }
+[data-site="dr-shine-bahrain"] .visit__bg .photo__badge { inset-block-end: 10px; inset-inline-start: 10px; z-index: 3; }
+[data-site="dr-shine-bahrain"] .visit__inner { grid-column: 1; grid-row: 1; position: relative; z-index: 2; margin: 0; max-width: none; padding: 0; }
+[data-site="dr-shine-bahrain"] .visit,
+[data-site="dr-shine-bahrain"] .visit__title,
+[data-site="dr-shine-bahrain"] .visit .hours,
+[data-site="dr-shine-bahrain"] .visit .hours dt,
+[data-site="dr-shine-bahrain"] .visit .hours dd,
+[data-site="dr-shine-bahrain"] .visit .contact,
+[data-site="dr-shine-bahrain"] .visit .phone { color: #fff; }
+[data-site="dr-shine-bahrain"] .visit .muted,
+[data-site="dr-shine-bahrain"] .visit .label,
+[data-site="dr-shine-bahrain"] .visit__cols h3,
+[data-site="dr-shine-bahrain"] .visit__cols dt { color: #E4E7EA; font-size: 1rem; }
+[data-site="dr-shine-bahrain"] .visit .eyebrow,
+[data-site="dr-shine-bahrain"] .visit .wa { color: var(--sign); }
+[data-site="dr-shine-bahrain"] .visit__title { line-height: 1.5; padding-bottom: 22px; overflow: visible; font-size: clamp(1.4rem, 3vw, 2.2rem); }
+[data-site="dr-shine-bahrain"] .visit .btn--ghost { border-color: #fff; color: #fff; }
+[data-site="dr-shine-bahrain"] .phone,
+[data-site="dr-shine-bahrain"] .ltr { direction: ltr; unicode-bidi: isolate; text-align: start; }
+@media (max-width: 800px) {
+  [data-site="dr-shine-bahrain"] .visit { grid-template-columns: 1fr; }
+  [data-site="dr-shine-bahrain"] .visit__bg { grid-column: 1; grid-row: 2; }
+  [data-site="dr-shine-bahrain"] .visit__inner { grid-row: 1; }
+}
+
+/* story + services: fixed grid, uniform crops, no empty blocks */
+[data-site="dr-shine-bahrain"] .story,
+[data-site="dr-shine-bahrain"] .menu,
+[data-site="dr-shine-bahrain"] .amen,
+[data-site="dr-shine-bahrain"] .proof,
+[data-site="dr-shine-bahrain"] .rev { min-height: 0; height: auto; }
+[data-site="dr-shine-bahrain"] .story__pin,
+[data-site="dr-shine-bahrain"] .story__track { position: static; height: auto; width: auto; transform: none !important; overflow: visible; display: block; }
+[data-site="dr-shine-bahrain"] .story__track {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; padding: 0;
+}
+[data-site="dr-shine-bahrain"] .panel { width: auto; min-width: 0; height: auto; min-height: 0; flex: none; display: flex; flex-direction: column; background: var(--surface); }
+[data-site="dr-shine-bahrain"] .panel__media { width: 100%; height: auto; aspect-ratio: 4 / 3; overflow: hidden; flex: none; }
+[data-site="dr-shine-bahrain"] .panel__media :is(figure, img),
+[data-site="dr-shine-bahrain"] .panel-m__visual :is(figure, img) { width: 100%; height: 100%; object-fit: cover; display: block; margin: 0; }
+[data-site="dr-shine-bahrain"] .panel__text { padding: 16px; }
+[data-site="dr-shine-bahrain"] .panel-m__visual { aspect-ratio: 16 / 9; max-height: none; background: var(--surface-2); }
+[data-site="dr-shine-bahrain"] .amen__media { aspect-ratio: 4 / 3; overflow: hidden; }
+[data-site="dr-shine-bahrain"] .amen__media :is(figure, img) { width: 100%; height: 100%; object-fit: cover; display: block; margin: 0; }
+
+/* marquee: contained, smaller, never clipped at the edge */
+[data-site="dr-shine-bahrain"] .marquee { overflow: hidden; padding-block: 14px; }
+[data-site="dr-shine-bahrain"] .marquee__row li { font-size: clamp(1rem, 2.4vw, 1.35rem); line-height: 1.6; white-space: nowrap; }
+
+/* ---------- round 4: everything visible with no JS ---------- */
+html[data-site="dr-shine-bahrain"] [data-reveal],
+html[data-site="dr-shine-bahrain"] [data-hero-in],
+html[data-site="dr-shine-bahrain"].js [data-reveal],
+html[data-site="dr-shine-bahrain"].js [data-hero-in],
+html[data-site="dr-shine-bahrain"] .story *, html[data-site="dr-shine-bahrain"] .menu *,
+html[data-site="dr-shine-bahrain"] .amen *, html[data-site="dr-shine-bahrain"] .proof *,
+html[data-site="dr-shine-bahrain"] .visit *, html[data-site="dr-shine-bahrain"] .rev__head *,
+html[data-site="dr-shine-bahrain"] .marquee * {
+  opacity: 1 !important; visibility: visible !important; clip-path: none !important;
+}
+html[data-site="dr-shine-bahrain"] [data-reveal],
+html[data-site="dr-shine-bahrain"] [data-hero-in] { transform: none !important; }
+html[data-site="dr-shine-bahrain"] .panel-m[data-active="false"] { display: none; }
+/* hero: header brand clear of the veil */
+[data-site="dr-shine-bahrain"] .hero { padding-top: 120px; }
+[data-site="dr-shine-bahrain"] .hero__content { margin-top: 24px; }
+[data-site="dr-shine-bahrain"] .site-header { background: var(--bg); }
+/* services title gap */
+[data-site="dr-shine-bahrain"] .menu__head { margin-bottom: 24px; position: static; }
+[data-site="dr-shine-bahrain"] .menu__title { margin-bottom: 16px; }
+/* marquee: static band, wrapped, text visible */
+[data-site="dr-shine-bahrain"] .marquee__track { transform: none !important; animation: none !important; width: auto; display: block; }
+[data-site="dr-shine-bahrain"] .marquee__row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; padding: 0 var(--gutter, 20px); list-style: none; margin: 0; width: auto; }
+[data-site="dr-shine-bahrain"] .marquee__row[aria-hidden="true"] { display: none; }
+[data-site="dr-shine-bahrain"] .marquee__row li { color: #16160F; display: inline-flex; align-items: center; gap: 12px; }
+/* reviews note contrast */
+[data-site="dr-shine-bahrain"] .rev .muted, [data-site="dr-shine-bahrain"] .rev__head p, [data-site="dr-shine-bahrain"] .rev__head .eyebrow { color: #17191C; }
+/* round 4b */
+[data-site="dr-shine-bahrain"] .hero h1, [data-site="dr-shine-bahrain"] .hero .hero__name,
+[data-site="dr-shine-bahrain"] .hero__content > :not(.hero__actions) { color: #fff; }
+[data-site="dr-shine-bahrain"] .hero .eyebrow { color: var(--sign); }
+[data-site="dr-shine-bahrain"] .proof .mentions, [data-site="dr-shine-bahrain"] .proof .mentions *:not(li) { color: #E4E7EA; }
+[data-site="dr-shine-bahrain"] .proof .mentions li { color: #fff; }
+[data-site="dr-shine-bahrain"] .visit .phone { white-space: nowrap; }

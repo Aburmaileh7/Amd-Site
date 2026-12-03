@@ -1,0 +1,191 @@
+/* FACT, Bneid Al-Gar. The café is bare on purpose: poured-concrete floor, white walls, pale wood,
+   a black espresso machine and two grinders. Nothing decorative, only the coffee.
+   Signature: "the fact label". The page is laid on a concrete ground (a fine speckle, no colour),
+   every photo is cut square like a print pinned to the wall, and each story panel and menu
+   category opens with a solid charcoal tab, like the printed label on a bag of beans. The name
+   FACT is set as one heavy block of Latin capitals, the only loud thing on the page. */
+html[data-site="fact-specialty-coffee"]{
+  --bg:#ECEBE7;--bg-rgb:236,235,231;--surface:#E2E0DB;--surface-2:#D6D3CC;
+  --ink:#1C2124;--ink-rgb:28,33,36;--muted:#4E5559;
+  --line:rgba(28,33,36,.14);
+  --wood:#B98A5A;--char:#24313A;
+  --radius:0px;--display-weight:400
+}
+
+/* concrete: two offset dot fields, very faint, fixed so it reads as a floor, not a pattern */
+html[data-site="fact-specialty-coffee"] body{
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(rgba(28,33,36,.07) .7px,transparent 1.2px),
+    radial-gradient(rgba(255,255,255,.55) .8px,transparent 1.3px),
+    radial-gradient(rgba(28,33,36,.045) 1.1px,transparent 1.6px);
+  background-size:7px 7px,11px 11px,23px 23px;
+  background-position:0 0,3px 5px,9px 2px
+}
+
+/* the name: one heavy block */
+html[data-site="fact-specialty-coffee"] .hero__title{
+  font-weight:700;font-size:clamp(5rem,19vw,15rem);line-height:.9;letter-spacing:0;direction:ltr;unicode-bidi:isolate;text-align:start
+}
+html[data-site="fact-specialty-coffee"] .hero__headline,
+html[data-site="fact-specialty-coffee"] .story__title,
+html[data-site="fact-specialty-coffee"] .menu__title,
+html[data-site="fact-specialty-coffee"] .visit__title,
+html[data-site="fact-specialty-coffee"] h2,
+html[data-site="fact-specialty-coffee"] h3{letter-spacing:normal;line-height:1.3}
+html[data-site="fact-specialty-coffee"] .hero__headline{font-weight:600}
+html[data-site="fact-specialty-coffee"] .hero__rating .star{background:#fff}
+html[data-site="fact-specialty-coffee"] .hero--full .hero__rating .star{background:var(--wood)}
+
+/* square prints, a thin white mat like a photo on a white wall */
+html[data-site="fact-specialty-coffee"] .photo{border-radius:0!important}
+html[data-site="fact-specialty-coffee"] .story .panel__media,
+html[data-site="fact-specialty-coffee"] .panel-m__visual{
+  background:#fff;padding:clamp(6px,.8vw,10px);border-radius:0;overflow:hidden
+}
+html[data-site="fact-specialty-coffee"] .photo__badge{border-radius:0}
+
+/* the fact label: a solid charcoal tab carrying the panel's label */
+html[data-site="fact-specialty-coffee"] .panel__time{
+  justify-self:start;display:inline-flex;gap:.5em;align-items:center;
+  background:var(--char);color:#fff;padding:.35em .85em .4em;
+  font-size:.9rem;font-weight:500;letter-spacing:normal;font-variant-numeric:tabular-nums
+}
+html[data-site="fact-specialty-coffee"] .panel__time span{color:var(--wood)}
+html[data-site="fact-specialty-coffee"] .panel h3{font-weight:600}
+html[data-site="fact-specialty-coffee"] .panel__text .muted{color:var(--ink)}
+html[data-site="fact-specialty-coffee"] .panel__clock{
+  color:var(--char);opacity:1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums
+}
+
+/* the menu as the bag label: category name on a charcoal tab, prices in tabular figures */
+html[data-site="fact-specialty-coffee"] .panel-m__name{
+  display:inline-block;background:var(--char);color:#fff;padding:.2em .7em .3em;letter-spacing:normal
+}
+html[data-site="fact-specialty-coffee"] .item__name{font-weight:600}
+html[data-site="fact-specialty-coffee"] .item__name:lang(en),
+html[data-site="fact-specialty-coffee"] .item__price{font-variant-numeric:tabular-nums}
+html[data-site="fact-specialty-coffee"] .item__badge{color:#7A5530;font-weight:500}
+html[data-site="fact-specialty-coffee"] .menu__sample{background:var(--surface);border-radius:0}
+
+/* the marquee: the bar's black machine, a solid charcoal band with the drinks in white */
+html[data-site="fact-specialty-coffee"] .marquee{
+  background:var(--char);color:#fff;border-block:0;padding-block:clamp(18px,3vw,34px)
+}
+html[data-site="fact-specialty-coffee"] .marquee__row li{
+  font-weight:600;font-size:clamp(1.4rem,3.6vw,2.6rem);letter-spacing:normal
+}
+html[data-site="fact-specialty-coffee"] .marquee__dot{background:var(--wood);border-radius:0;transform:rotate(45deg)}
+
+/* buttons: square, like everything else in the room */
+html[data-site="fact-specialty-coffee"] .btn{border-radius:0}
+html[data-site="fact-specialty-coffee"] .btn--ghost{border-color:currentColor}
+
+/* reviews and amenities sit on a slightly darker slab of the same concrete */
+html[data-site="fact-specialty-coffee"] .reviews blockquote,
+html[data-site="fact-specialty-coffee"] .review,
+html[data-site="fact-specialty-coffee"] .amenity{border-radius:0}
+
+@media (max-width:640px){
+  html[data-site="fact-specialty-coffee"] .hero__title{font-size:clamp(4.5rem,28vw,8rem)}
+  html[data-site="fact-specialty-coffee"] .panel__time{font-size:.85rem}
+}
+
+/* fix-r1: Latin runs isolated, never reordered */
+html[data-site="fact-specialty-coffee"] .ltr,html[data-site="fact-specialty-coffee"] .hero__title,html[data-site="fact-specialty-coffee"] .brand,html[data-site="fact-specialty-coffee"] .item__name:lang(en),html[data-site="fact-specialty-coffee"] .marquee__row li:lang(en){unicode-bidi:isolate}
+html[data-site="fact-specialty-coffee"] .ltr{direction:ltr}
+html[data-site="fact-specialty-coffee"] .hero__title span{letter-spacing:0}
+
+/* hero: light dark shade behind the text, no pale wash */
+html[data-site="fact-specialty-coffee"] .hero__shade{background:linear-gradient(0deg,rgba(18,22,25,.78) 0%,rgba(18,22,25,.5) 45%,rgba(18,22,25,.28) 100%)!important;opacity:1!important}
+html[data-site="fact-specialty-coffee"] .hero__content,html[data-site="fact-specialty-coffee"] .hero__content .hero__intro,html[data-site="fact-specialty-coffee"] .hero__content .muted{color:#fff}
+html[data-site="fact-specialty-coffee"] .hero__content .hero__intro{max-width:46ch}
+
+/* menu: the "mentioned by visitors" badge once, in the head */
+html[data-site="fact-specialty-coffee"] .item__badge{display:none!important}
+html[data-site="fact-specialty-coffee"] .menu__head::after{content:"الأصناف الظاهرة وردت في مراجعات الزوار";display:block;margin-top:.6rem;font-size:.9rem;color:#7A5530;font-weight:500}
+
+/* visit: solid card behind text, darker shade over the photo */
+html[data-site="fact-specialty-coffee"] .visit__shade{background:rgba(14,18,20,.72)!important;opacity:1!important}
+html[data-site="fact-specialty-coffee"] .visit__inner{position:relative}
+html[data-site="fact-specialty-coffee"] .visit__title{color:#fff;line-height:1.35;overflow-wrap:anywhere;padding-block:.1em}
+html[data-site="fact-specialty-coffee"] .visit__cols{background:#1C2124;color:#fff;padding:clamp(18px,3vw,32px);border-radius:0}
+html[data-site="fact-specialty-coffee"] .visit__cols .muted,html[data-site="fact-specialty-coffee"] .visit__cols .hours,html[data-site="fact-specialty-coffee"] .visit__cols .contact,html[data-site="fact-specialty-coffee"] .visit__cols a:not(.btn){color:#fff}
+html[data-site="fact-specialty-coffee"] .visit__cols .address,html[data-site="fact-specialty-coffee"] .visit__cols address{overflow-wrap:anywhere;line-height:1.5}
+
+/* reviews: cards fit the viewport */
+html[data-site="fact-specialty-coffee"] .rev__rail{max-width:100%}
+html[data-site="fact-specialty-coffee"] .rev .card{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}
+@media (max-width:640px){
+  html[data-site="fact-specialty-coffee"] .rev .card{width:min(100%,calc(100vw - 2*var(--gutter,20px)));flex:0 0 min(100%,calc(100vw - 2*var(--gutter,20px)))}
+  html[data-site="fact-specialty-coffee"] .rev{overflow-x:clip}
+}
+
+/* fix-r2: badge bottom, title fits 390px, readable brand */
+html[data-site="fact-specialty-coffee"] .hero{overflow:hidden;position:relative}
+html[data-site="fact-specialty-coffee"] .site-header{z-index:60}
+html[data-site="fact-specialty-coffee"] .hero .photo__badge,html[data-site="fact-specialty-coffee"] .hero__media .photo__badge{
+  position:absolute;top:auto!important;inset-block-start:auto!important;bottom:12px!important;inset-inline-end:12px;inset-inline-start:auto!important;left:auto;right:auto;
+  inset-inline-end:12px;max-width:min(60vw,260px);z-index:2}
+html[data-site="fact-specialty-coffee"] .hero__title{overflow-wrap:anywhere;max-width:100%;transform:none}
+html[data-site="fact-specialty-coffee"] .hero__title span{transform:none;max-width:100%}
+@media (max-width:640px){
+  html[data-site="fact-specialty-coffee"] .hero__title{font-size:clamp(2.6rem,14vw,4rem);line-height:1}
+  html[data-site="fact-specialty-coffee"] .hero .photo__badge{bottom:10px!important;max-width:min(70vw,240px)}
+  html[data-site="fact-specialty-coffee"] .hero__content{padding-top:max(80px,12vh)}
+}
+html[data-site="fact-specialty-coffee"] .site-header{background:rgba(18,22,25,.72)}
+html[data-site="fact-specialty-coffee"] .site-header .brand,html[data-site="fact-specialty-coffee"] .site-header .brand *,html[data-site="fact-specialty-coffee"] .site-header a:not(.btn){color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+
+/* fix-r3 (prod-fix-r1): badges anchored inside photos, readable ink on dark, eyebrow on its own tab */
+html[data-site="fact-specialty-coffee"] .photo{position:relative;overflow:hidden}
+html[data-site="fact-specialty-coffee"] .story__head{position:relative;z-index:3;padding-bottom:clamp(14px,3vw,28px)}
+html[data-site="fact-specialty-coffee"] .story .photo__badge,html[data-site="fact-specialty-coffee"] .panel-m__visual .photo__badge{
+  position:absolute;top:auto!important;inset-block-start:auto!important;bottom:8px!important;inset-inline-end:8px;inset-inline-start:auto!important;z-index:1;
+  background:rgba(18,22,25,.82);color:#fff}
+html[data-site="fact-specialty-coffee"] .rev,html[data-site="fact-specialty-coffee"] .rev__head{position:relative;z-index:2}
+/* visit: one credit only, bottom corner of the section (the bg copy is a duplicate) */
+html[data-site="fact-specialty-coffee"] .visit{position:relative;overflow:hidden}
+html[data-site="fact-specialty-coffee"] .visit__bg .photo__badge{display:none!important}
+html[data-site="fact-specialty-coffee"] .visit .visit__badge{
+  position:absolute;top:auto!important;bottom:10px!important;inset-inline-start:10px;inset-inline-end:auto!important;left:auto;right:auto;z-index:2;
+  background:rgba(18,22,25,.82);color:#fff}
+html[data-site="fact-specialty-coffee"] .visit__inner{padding-bottom:3rem}
+/* visit labels and hours: light ink */
+html[data-site="fact-specialty-coffee"] .visit__eyebrow,html[data-site="fact-specialty-coffee"] .visit .eyebrow{color:#F2D9B8!important;opacity:1!important}
+html[data-site="fact-specialty-coffee"] .visit__cols .label,html[data-site="fact-specialty-coffee"] .visit__cols dt,html[data-site="fact-specialty-coffee"] .visit__cols dd,html[data-site="fact-specialty-coffee"] .visit__cols .small{color:#F2F0EB!important;opacity:1!important}
+html[data-site="fact-specialty-coffee"] .visit__cols .label{color:#E3C49A!important;font-weight:600}
+/* header links: light ink on the dark bar */
+html[data-site="fact-specialty-coffee"] .site-header nav a,html[data-site="fact-specialty-coffee"] .site-header nav button,html[data-site="fact-specialty-coffee"] .site-header .nav-btn,html[data-site="fact-specialty-coffee"] .site-header .header-call,html[data-site="fact-specialty-coffee"] .site-header .nav-menu{
+  color:#fff!important;opacity:1!important;-webkit-text-fill-color:#fff;border-color:rgba(255,255,255,.55)!important}
+/* hero eyebrow: its own line, solid tab, clear gap above the headline */
+html[data-site="fact-specialty-coffee"] .hero__content .eyebrow{
+  display:block;width:fit-content;max-width:100%;background:var(--char);color:#fff!important;opacity:1!important;
+  padding:.4em .9em;margin:0 0 1.2rem;font-size:.95rem;line-height:1.5;position:relative;z-index:2}
+/* story: panels never clip at the pin edge */
+html[data-site="fact-specialty-coffee"] .story__pin{padding-inline:clamp(16px,4vw,48px);box-sizing:border-box}
+html[data-site="fact-specialty-coffee"] .story--h .panel{max-width:min(92vw,980px);box-sizing:border-box}
+html[data-site="fact-specialty-coffee"] .story--h .panel__text{min-width:0;overflow-wrap:anywhere}
+
+/* fix-r4 (prod-fix-r2): credits outside hero/story/visit sit as captions in normal flow */
+html[data-site="fact-specialty-coffee"] .menu .photo__badge,
+html[data-site="fact-specialty-coffee"] .panel-m__visual .photo__badge,
+html[data-site="fact-specialty-coffee"] .proof .photo__badge,
+html[data-site="fact-specialty-coffee"] .rev .photo__badge,
+html[data-site="fact-specialty-coffee"] .amen .photo__badge{
+  position:static!important;display:block;width:fit-content;max-width:100%;margin:6px 0 0!important;inset:auto!important;
+  background:transparent;color:var(--muted,#5b5f62)}
+html[data-site="fact-specialty-coffee"] .panel-m__visual .photo{overflow:visible}
+html[data-site="fact-specialty-coffee"] .panel-m__visual .panel-m__tag,
+html[data-site="fact-specialty-coffee"] .panel-m__visual .tag{top:10px!important;bottom:auto!important;inset-inline-start:10px!important;inset-inline-end:auto!important}
+html[data-site="fact-specialty-coffee"] .rev{clear:both;padding-top:2rem;position:relative;z-index:2}
+
+/* fix-r4b: measured pairs (390px): hero badge x story title; menu badge x .panel-m__name */
+html[data-site="fact-specialty-coffee"] .panel-m__visual .panel-m__caption{position:static!important;inset:auto!important;transform:none!important;margin-top:8px}
+@media (max-width:640px){
+  html[data-site="fact-specialty-coffee"] .hero .photo__badge{bottom:auto!important;top:68px!important;inset-block-start:68px!important;inset-inline-start:10px!important;inset-inline-end:auto!important}
+}
+html[data-site="fact-specialty-coffee"] .panel-m__visual .panel-m__caption{background:transparent!important;color:#1C2124!important;padding:0}
+html[data-site="fact-specialty-coffee"] .panel-m__visual .panel-m__name,html[data-site="fact-specialty-coffee"] .panel-m__visual .panel-m__tag{color:#1C2124!important;text-shadow:none!important;-webkit-text-fill-color:#1C2124}
+html[data-site="fact-specialty-coffee"] .panel-m__caption,html[data-site="fact-specialty-coffee"] .panel-m__caption *,html[data-site="fact-specialty-coffee"] .panel-m__caption::before,html[data-site="fact-specialty-coffee"] .panel-m__caption::after{background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;opacity:1!important}
+html[data-site="fact-specialty-coffee"] .panel-m__visual::after,html[data-site="fact-specialty-coffee"] .panel-m__visual::before{display:none!important}

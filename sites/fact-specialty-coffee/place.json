@@ -1,0 +1,279 @@
+{
+  "place_id": "ChIJT5aSY_GFzz8RBQ3BFhmrGXo",
+  "batch_id": "amd-gulf-20261127",
+  "slug": "fact-specialty-coffee",
+  "theme": "cafe_light",
+  "approved": false,
+  "agency": "Amd web",
+  "data_source": "Google Maps listing via Apify (work/fact-specialty-coffee/maps.json), plus Google Maps photos and reviews",
+  "layout": {
+    "hero": "full",
+    "story": "horizontal"
+  },
+  "accent": {
+    "hex": "#24313A",
+    "rgb": "36, 49, 58",
+    "hover": "#34444F",
+    "ink": "#FFFFFF"
+  },
+  "motion": {
+    "hero": "kenburns",
+    "signature": "stagger-cascade"
+  },
+  "name": "FACT Specialty Coffee",
+  "name_lang": "en",
+  "category_label": "مقهى مختص في بنيد القار",
+  "area": "بنيد القار، الكويت",
+  "address": "شارع 79، بنيد القار، الكويت",
+  "phone": {
+    "display": "+965 9494 7177",
+    "tel": "+96594947177"
+  },
+  "map_query": "FACT Specialty Coffee, Bneid Al-Gar, Kuwait",
+  "rating": {
+    "value": 4.8,
+    "count": 131,
+    "source": "Google"
+  },
+  "hero": {
+    "headline": "قهوة مختصة هادئة في بنيد القار",
+    "intro": "إسبريسو وV60 ولاتيه وكورتادو تُحضَّر على البار بعناية، وجلسة هادئة داخل المقهى أو خارجه. يفتح كل صباح ويغلق عند منتصف الليل.",
+    "image": "hero"
+  },
+  "sections": [
+    "story",
+    "marquee",
+    "menu",
+    "reviews",
+    "proof",
+    "amenities",
+    "visit"
+  ],
+  "story": {
+    "title": "ما يتكرر في آراء الزوار",
+    "items": [
+      {
+        "label": "القهوة",
+        "title": "قهوة تُحضَّر بعناية",
+        "text": "يذكر الزوار الإسبريسو والـV60 والكورتادو واللاتيه والفلات وايت، ويصفون القهوة بأنها رائعة ولذيذة.",
+        "image": "hero"
+      },
+      {
+        "label": "الجلسة",
+        "title": "جلسة هادئة",
+        "text": "مكان صغير وهادئ، وصفه زائر بأنه مناسب للعمل على اللابتوب، وآخر أحب أجواءه الدافئة.",
+        "image": "interior"
+      },
+      {
+        "label": "المكان",
+        "title": "جلوس داخلي وخارجي",
+        "text": "فيه مقاعد داخل المقهى وخارجه، وموقف مجاني ووقوف مجاني على الشارع بحسب بيانات خرائط Google.",
+        "image": "storefront"
+      },
+      {
+        "label": "مع القهوة",
+        "title": "بيكان وكرواسون مع القهوة",
+        "text": "ذكر الزوار الكرواسون بالجبن والبريوش بالديك الرومي والبيكان إلى جانب القهوة.",
+        "image": "tray"
+      },
+      {
+        "label": "البار",
+        "title": "خدمة ودودة",
+        "text": "يشير الزوار إلى لطف الباريستا وترحيب صاحب المقهى.",
+        "image": "bar",
+        "time": "7:00"
+      }
+    ]
+  },
+  "marquee": {
+    "label": "على البار",
+    "items": [
+      "Espresso",
+      "V60",
+      "Flat White",
+      "Cortado",
+      "كرواسون بالجبن",
+      "بنيد القار"
+    ]
+  },
+  "menu": {
+    "kind": "menu",
+    "sample": true,
+    "title": "المنيو",
+    "note": "منيو تقريبي: الأصناف مأخوذة من المراجعات والصور، والأسعار تقديرية بمستوى القهوة المختصة في الكويت، وليست من المحل. يُراجع قبل النشر.",
+    "currency": "د.ك",
+    "categories": [
+      {
+        "id": "coffee",
+        "title": "قهوة مختصة",
+        "image": "tray",
+        "items": [
+          {
+            "name": "Espresso",
+            "price": 1.25,
+            "mentioned": true
+          },
+          {
+            "name": "Cortado",
+            "price": 1.5,
+            "mentioned": true
+          },
+          {
+            "name": "Flat White",
+            "price": 1.75,
+            "mentioned": true
+          },
+          {
+            "name": "Latte",
+            "price": 1.75,
+            "mentioned": true
+          },
+          {
+            "name": "Iced V60 (Colombian)",
+            "price": 2,
+            "mentioned": true
+          }
+        ]
+      },
+      {
+        "id": "bites",
+        "title": "مع الحلويات",
+        "items": [
+          {
+            "name": "Cheese Croissant",
+            "price": 1.5,
+            "mentioned": true
+          },
+          {
+            "name": "Turkey Brioche",
+            "price": 1.75,
+            "mentioned": true
+          },
+          {
+            "name": "البيكان",
+            "price": 1.5,
+            "mentioned": true
+          }
+        ]
+      }
+    ]
+  },
+  "mentions": [
+    "الإسبريسو",
+    "V60 الكولومبي",
+    "كيكة الكندر",
+    "البيكان"
+  ],
+  "reviews": [
+    {
+      "author": "Moe90 m.",
+      "stars": 5,
+      "text": "المكان حلو و هادي مصافط محدوده لكن متوفره في قعده outdoor جميله و كوزي هاديه السيرفس جيد جداً الطلب يطول شوي رغم ان ما كان فيه زحمه وايد و نوعاً ما غالي الاسبريسو و ال V60 الكولومبية ١٠/١٠ و لا غلطه كيكة الكندر عاديه ٦/١٠ اذا في شي ما عجبني ما عجتني حركة نستلم الطلب من الشباك لكن بشكل عام اكرر الزياره الكافيه اغلب زباينه شباب",
+      "source_ref": "Ci9DQUlRQUNvZENodHljRjlvT2pCWWFEVXdWR0l3YlcxU1NXWlRiMXBFV0hoQ2NIYxAB"
+    },
+    {
+      "author": "BREW L.",
+      "stars": 5,
+      "text": "الاسبريسو شي طيب ومحترم والمكان هادئ وحميل انصح بتجربته",
+      "source_ref": "Ci9DQUlRQUNvZENodHljRjlvT21kbldtcFBOMHQxY0ZndGMycEhMVEF6TUVOZlJVRRAB"
+    },
+    {
+      "author": "K",
+      "stars": 5,
+      "text": "القهوة لذيذة و المكان رايق وحلو انصحكم فيه",
+      "source_ref": "Ci9DQUlRQUNvZENodHljRjlvT2taUFpGZDFVM04yUzNOaGQyaENPVUZIZG5SUGFrRRAB"
+    },
+    {
+      "author": "د. ج.",
+      "stars": 5,
+      "text": "القهوه رائعه B60 والجلسه جميله والعاملين بشوفين والبيكان لذيذ",
+      "source_ref": "Ci9DQUlRQUNvZENodHljRjlvT205dVVtUldhV2hPZFd4RVRYbG5Va0ZHUkZSNlNYYxAB"
+    },
+    {
+      "author": "Nourah A.",
+      "stars": 5,
+      "text": "Cozy coffee shop, loved the atmosphere, tasty coffee with fair prices",
+      "source_ref": "Ci9DQUlRQUNvZENodHljRjlvT2tsbFNUaFBTVXByWlZKWFdTMXZkR2hLT1Rkd1pIYxAB"
+    }
+  ],
+  "amenities": {
+    "title": "ما يتوفر في المكان",
+    "image": "interior",
+    "items": [
+      {
+        "icon": "clock",
+        "title": "من 7 صباحًا حتى منتصف الليل",
+        "text": "الجمعة والسبت من 8 صباحًا، وباقي الأيام من 7 صباحًا."
+      },
+      {
+        "icon": "coffee",
+        "title": "جلوس داخل المقهى",
+        "text": "جلسة هادئة ودافئة، ومقاعد خارجية أيضًا كما يذكر الزوار."
+      },
+      {
+        "icon": "bag",
+        "title": "أطباق صغيرة",
+        "text": "كرواسون بالجبن وبريوش بالديك الرومي وبيكان مع القهوة."
+      },
+      {
+        "icon": "car",
+        "title": "موقف مجاني",
+        "text": "موقف سيارات مجاني ووقوف مجاني على الشارع."
+      },
+      {
+        "icon": "check",
+        "title": "دفع بالبطاقة والجوال",
+        "text": "بطاقات الائتمان والخصم والدفع اللاتلامسي بالجوال."
+      }
+    ]
+  },
+  "hours": {
+    "rows": [
+      {
+        "days": "من الأحد إلى الخميس",
+        "time": "من 7 ص حتى 12 منتصف الليل"
+      },
+      {
+        "days": "الجمعة والسبت",
+        "time": "من 8 ص حتى 12 منتصف الليل"
+      }
+    ],
+    "source": "خرائط Google"
+  },
+  "visit": {
+    "title": "زورونا في بنيد القار",
+    "image": "storefront"
+  },
+  "images": {
+    "hero": {
+      "file": "hero-pour-over.jpg",
+      "alt": "صورة لتحضير قهوة V60 فوق إبريق زجاجي على البار",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=FACT%20Specialty%20Coffee&query_place_id=ChIJT5aSY_GFzz8RBQ3BFhmrGXo",
+      "credit": "من خرائط Google"
+    },
+    "interior": {
+      "file": "interior-room.jpg",
+      "alt": "صورة داخل المقهى: أريكة وكراسي خشبية ونباتات داخلية",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=FACT%20Specialty%20Coffee&query_place_id=ChIJT5aSY_GFzz8RBQ3BFhmrGXo",
+      "credit": "من خرائط Google"
+    },
+    "bar": {
+      "file": "espresso-machine.jpg",
+      "alt": "صورة ماكينة إسبريسو ومطحنتان على البار الخشبي",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=FACT%20Specialty%20Coffee&query_place_id=ChIJT5aSY_GFzz8RBQ3BFhmrGXo",
+      "credit": "من خرائط Google"
+    },
+    "storefront": {
+      "file": "storefront.jpg",
+      "alt": "صورة لواجهة المقهى مع اللافتة والنباتات",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=FACT%20Specialty%20Coffee&query_place_id=ChIJT5aSY_GFzz8RBQ3BFhmrGXo",
+      "credit": "من خرائط Google"
+    },
+    "tray": {
+      "file": "cup-on-tray.jpg",
+      "alt": "صورة إسبريسو في فنجان بني على صينية معدنية",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=FACT%20Specialty%20Coffee&query_place_id=ChIJT5aSY_GFzz8RBQ3BFhmrGXo",
+      "credit": "من خرائط Google"
+    }
+  }
+}
