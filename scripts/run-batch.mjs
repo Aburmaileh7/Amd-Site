@@ -368,11 +368,11 @@ const toBuild = batch.filter((b) => b.status === 'جديد' && b.slug);
 if (toBuild.length) await mapLimit(toBuild, CONCURRENCY, buildOneSite);
 
 const backlogReturned = batch.filter((b) => b.status === 'رجّعه المراجع' && b.slug && existsSync(join(ROOT, `sites/${b.slug}/place.json`)));
-for (const b of backlogReturned) {
-  if (limitHit) break;
+await mapLimit(backlogReturned, CONCURRENCY, async (b) => {
+  if (limitHit) return;
   fixRoundsUsed.set(b.slug, 1);
   await routeProductionFix(b.slug, 'quality-fix', 1);
-}
+});
 
 const builtSlugs = batch.filter((b) => b.slug && existsSync(join(ROOT, `sites/${b.slug}/place.json`))).map((b) => b.slug);
 const needsShip = batch.filter((b) => b.slug && existsSync(join(ROOT, `sites/${b.slug}/place.json`))
@@ -419,11 +419,12 @@ async function localGateThenShip(slugs) {
     if (!failed.length || round === MAX_FIX_ROUNDS || limitHit) break;
     const fixable = failed.filter((s) => (fixRoundsUsed.get(s) || 0) < MAX_FIX_ROUNDS);
     if (!fixable.length) break;
-    for (const slug of fixable) {
+    // fix agents run CONCURRENCY sites at a time; each builds + QAs in its own .qa-build/<slug> on a free port
+    await mapLimit(fixable, CONCURRENCY, async (slug) => {
       const r = (fixRoundsUsed.get(slug) || 0) + 1;
       fixRoundsUsed.set(slug, r);
       await routeProductionFix(slug, 'prod-fix', r);
-    }
+    });
     pending = fixable;
   }
   // Ship ONLY sites that passed local validate + prod-check (broken sites don't block the batch!)
@@ -483,12 +484,12 @@ if (forQuality.length && !limitHit) {
       return /رجّعه المراجع/.test(qv);
     });
     if (!qReturned.length) break;
-    for (const slug of qReturned) {
-      if (limitHit) break;
+    await mapLimit(qReturned, CONCURRENCY, async (slug) => {
+      if (limitHit) return;
       const r = (fixRoundsUsed.get(slug) || 0) + 1;
       fixRoundsUsed.set(slug, r);
       await routeProductionFix(slug, 'quality-fix', r);
-    }
+    });
     const shippedFixed = await localGateThenShip(qReturned);
     await runQualityPass(shippedFixed, `fix${round}`);
   }

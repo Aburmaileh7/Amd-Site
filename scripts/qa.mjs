@@ -17,14 +17,17 @@ const TYPES = {
   '.woff2': 'font/woff2', '.woff': 'font/woff', '.svg': 'image/svg+xml',
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp'
 };
-const PORT = Number(process.env.QA_PORT) || 4399;
+const OUT = process.env.AMD_OUT_DIR || 'dist';
+// QA_PORT, else a free port: parallel runs never collide
+let PORT = Number(process.env.QA_PORT) || 0;
 const server = createServer((req, res) => {
-  let path = join('dist', decodeURIComponent(req.url.split('?')[0]));
+  let path = join(OUT, decodeURIComponent(req.url.split('?')[0]));
   if (existsSync(path) && statSync(path).isDirectory()) path = join(path, 'index.html');
   if (!existsSync(path)) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { 'content-type': TYPES[extname(path)] || 'application/octet-stream' });
   res.end(readFileSync(path));
-}).listen(PORT);
+}).listen(PORT, () => { PORT = server.address().port; });
+await new Promise((r) => (server.listening ? r() : server.once('listening', r)));
 
 const rawArgs = process.argv.slice(2);
 const keepSlices = rawArgs.includes('--slices');

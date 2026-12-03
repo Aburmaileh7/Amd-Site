@@ -4,3 +4,4 @@ dist/
 qa-out/
 graphify-out/
 work/
+.qa-build/
