@@ -14,13 +14,16 @@ const localOnly = rawArgs.includes('--local');
 const slugs = rawArgs.filter((a) => !a.startsWith('--'));
 if (!slugs.length) { console.error('usage: prod-check.mjs <slug> [...] [--local]'); process.exit(2); }
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
-const PORT = Number(process.env.QA_PORT) || 4398;
+const OUT = process.env.AMD_OUT_DIR || 'dist';
+// QA_PORT, else a free port: parallel runs never collide
+let PORT = Number(process.env.QA_PORT) || 0;
 const server = createServer((req, res) => {
-  let p = join('dist', decodeURIComponent(req.url.split('?')[0]));
+  let p = join(OUT, decodeURIComponent(req.url.split('?')[0]));
   if (existsSync(p) && statSync(p).isDirectory()) p = join(p, 'index.html');
   if (!existsSync(p)) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream' }); res.end(readFileSync(p));
-}).listen(PORT);
+}).listen(PORT, () => { PORT = server.address().port; });
+await new Promise((r) => (server.listening ? r() : server.once('listening', r)));
 const exe = process.env.CHROME_PATH || (existsSync('/usr/bin/google-chrome') ? '/usr/bin/google-chrome' : undefined);
 let browser;
 try { browser = await chromium.launch(); } catch { browser = await chromium.launch({ executablePath: exe }); }
@@ -36,7 +39,7 @@ for (const slug of slugs) {
     if (!s.ok) fails.push(`ship not ok: ${(s.steps || []).filter((x) => !x.ok).map((x) => x.step).join(',')}`);
     if (!s.live?.[slug]) fails.push('ship.json has no live URL for this slug');
   } else notes.push('local check only');
-  if (!existsSync(`dist/${slug}/index.html`)) { fails.push('dist not built'); }
+  if (!existsSync(`${OUT}/${slug}/index.html`)) { fails.push('dist not built'); }
   else for (const [vp, w, h] of [['mobile', 390, 844], ['desktop', 1440, 900]]) {
     const page = await browser.newPage({ viewport: { width: w, height: h } });
     const jsErr = []; page.on('pageerror', (e) => jsErr.push(e.message));

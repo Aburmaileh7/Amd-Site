@@ -10,6 +10,7 @@
 //   "story_items":[{"label","image","time"}]   (same order as copy.story.items),
 //   "menu":{"kind","foot","categories":[{"id","tagline","image"}]}   (same order as materials.menu.categories),
 //   "reviews":["<source_ref>", …]   (4–6 from materials.reviews / review_candidates),
+//   "reviews_ar":{"<source_ref>":"ترجمة عربية قصيرة"}   (optional: shown under the untouched original, labelled «ترجمة»),
 //   "amenities":{"title","image","items":[{"icon","title","text"}]},
 //   "hours_rows":[{"days","time"}], "hours_source",
 //   "overrides":{ any place.json key, merged last } }
@@ -53,7 +54,9 @@ const reviews = (ch.reviews || (mat.reviews || []).map((r) => r.source_ref)).map
   if (!r) { errs.push(`review ${id} not in materials`); return null; }
   const w = String(r.author).trim().split(/\s+/);
   const author = w.length > 1 && !/^[^\s]+ [^\s]\.$/.test(r.author) ? `${w[0]} ${w[1][0].toUpperCase()}.` : r.author;
-  return { author, stars: r.stars, text: String(r.text).replace(/\s+/g, ' ').trim(), source_ref: r.source_ref };
+  // the quote stays exactly as written; a translation is a separate, labelled field (never replaces the text)
+  const ar = ch.reviews_ar?.[id];
+  return { author, stars: r.stars, text: String(r.text).replace(/\s+/g, ' ').trim(), source_ref: r.source_ref, ...(ar ? { text_ar: String(ar).trim() } : {}) };
 }).filter(Boolean);
 
 // menu: items and prices from materials only (optional Arabic descs/note from copy.json)

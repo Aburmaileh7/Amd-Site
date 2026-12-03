@@ -31,6 +31,7 @@ const sourceLabel = allGoogle ? `من مراجعات ${p.rating?.source || 'Goog
           </div>
           )}
           <blockquote dir="auto">{r.text}</blockquote>
+          {r.text_ar && <p class="card__tr" lang="ar"><span>ترجمة:</span> {r.text_ar}</p>}
           <figcaption><strong dir="auto">{r.author}</strong>{r.when && <span class="muted"> · {r.when}</span>}</figcaption>
         </figure>
       ))}
@@ -52,6 +53,8 @@ const sourceLabel = allGoogle ? `من مراجعات ${p.rating?.source || 'Goog
   .card { flex: none; width: min(84vw, 400px); scroll-snap-align: start; margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 26px; display: grid; gap: 16px; align-content: start; }
   .card blockquote { margin: 0; font-size: 1.05rem; line-height: 1.9; }
   .card blockquote::before { content: "”"; display: block; font-family: var(--font-d); font-size: 3rem; line-height: .6; color: var(--glow); margin-bottom: 6px; }
+  .card__tr { margin: -6px 0 0; font-size: .92rem; line-height: 1.8; color: var(--muted); }
+  .card__tr span { font-size: .8rem; color: var(--glow); margin-inline-end: .35em; }
   .card__stars { display: flex; gap: 4px; }
   .card__stars span { width: 13px; height: 13px; background: rgba(var(--ink-rgb), .2); clip-path: polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); }
   .card__stars span.on { background: var(--glow); }

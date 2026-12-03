@@ -2,7 +2,7 @@
 // Automatic quality gate (replaces calling Opus quality-manager on clean passes/obvious fails). No LLM.
 // Usage: node scripts/quality-gate.mjs <slug> [...]
 // Reads: work/<slug>/perf.json, honesty-auto.json, review-honesty.md (optional), review-design.md.
-// Decides: "اجتاز" (writes quality-verdict.md directly) | "escalate" (call amd-quality-manager).
+// Decides: "اجتاز" or "escalate"; writes quality-verdict.md either way (no LLM: the reviewer's list IS the fix list).
 // Exit 0 on اجتاز, exit 1 on escalate/return.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 
@@ -80,6 +80,23 @@ for (const slug of slugs) {
     writeFileSync(`work/${slug}/quality-verdict.md`, verdictMd);
     console.log(`✓ ${slug} اجتاز (${score}/10) — no quality-manager LLM call needed`);
   } else {
+    // fix list for the next round = the reviewer's own defects + honesty fails, verbatim
+    const designFixes = designMd.split('\n').slice(1).map((l) => l.trim()).filter((l) => /^\d+[.)]/.test(l));
+    const honestyFixes = [
+      ...(honestyAuto?.fails || []).map((f) => `الأمانة (آلي): ${f}`),
+      ...(mdVerdict === 'fail' ? honestyMd.split('\n').map((l) => l.trim()).filter((l) => /^\d+[.)]/.test(l)).map((l) => `الأمانة: ${l}`) : [])
+    ];
+    const verdictMd = [
+      '# الحكم: رجّعه المراجع',
+      `التقييم: ${score ?? '-'}/10`,
+      '',
+      '## الأسباب',
+      ...reasons.map((r) => `- ${r}`),
+      '',
+      '## نقاط الإصلاح',
+      ...[...honestyFixes, ...designFixes].map((l, i) => `${i + 1}. ${l.replace(/^\d+[.)]\s*/, '')}`)
+    ].join('\n') + '\n';
+    writeFileSync(`work/${slug}/quality-verdict.md`, verdictMd);
     console.log(`✗ ${slug} escalate (${score ?? '-'}/10): ${reasons.join(' · ')}`);
   }
 }

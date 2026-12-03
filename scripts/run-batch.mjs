@@ -294,23 +294,32 @@ for (const b of batch) seedMaterials(b);
 
 log(`Batch (${batch.length} sites): ${batch.map((b) => `${b.slug || b.name}[${b.status}]`).join(', ')}`);
 
+// Fix routing without a manager (owner, 2026-12-04: 5-role structure). The defect list comes straight from
+// quality-verdict.md (written by quality-gate.mjs from the reviewer's notes) or prod-check.json; keywords decide
+// who gets called. The designer always runs; the others only when a defect is theirs.
 async function routeProductionFix(slug, sourceLabel, round) {
   if (limitHit) return;
-  const srcFile = sourceLabel === 'quality-fix' ? 'quality-verdict.md' : 'prod-check.json';
-  await runAgent('amd-production-manager',
-    `task ${slug}/${sourceLabel}-r${round}: read work/${slug}/${srcFile} and qa-out/${slug}/{mobile,desktop}-sheet.jpg. Assign each defect to the right employee in work/${slug}/production-verdict.md.`,
-    { tag: `${slug}-prod-mgr-${sourceLabel}-r${round}` });
-  const verdict = existsSync(join(ROOT, `work/${slug}/production-verdict.md`))
-    ? readFileSync(join(ROOT, `work/${slug}/production-verdict.md`), 'utf8') : '';
-  let targets = ['amd-content-collector', 'amd-content-writer', 'amd-designer', 'amd-motion-developer'].filter((a) => verdict.includes(a));
-  // Collector only on fix round 1 (r2+ fixes are layout/copy -> designer); avoids collector timeouts doing others' jobs.
-  if (round > 1) targets = targets.filter((a) => a !== 'amd-content-collector');
+  const srcFile = sourceLabel === 'quality-fix' ? `work/${slug}/quality-verdict.md` : `work/${slug}/prod-check.json`;
+  const src = existsSync(join(ROOT, srcFile)) ? readFileSync(join(ROOT, srcFile), 'utf8') : '';
+  const needsData = /صور[ةه]? (قليلة|ناقصة|مكرر|ضبابي|منخفض)|photos? (too few|missing|blurry|low)|place has \d+ reviews|only includes \d+|بلا صور|نقص الصور/i.test(src);
+  const needsCopy = /^الأمانة: /m.test(src) || /ادعاء|copy claim|invented|غير مدعوم/i.test(src);
+  const needsMotion = existsSync(join(ROOT, `sites/${slug}/site.js`)) && /حركة|أنيميشن|animation|site\.js|شبح|ghost|مكرر[ةه]? (الاسم|الكلمة)/i.test(src);
+  const targets = [
+    ...(needsData && round === 1 ? ['amd-content-collector'] : []),
+    ...(needsCopy ? ['amd-content-writer'] : []),
+    'amd-designer',
+    ...(needsMotion ? ['amd-motion-developer'] : [])
+  ];
+  log(`fix ${slug} r${round}: ${targets.join(' → ')}`);
   const scope = {
-    'amd-content-collector': 'Only update work/' + slug + '/materials.json (photos/reviews/facts). Do NOT run qa/prod-check/ship/build, do NOT edit site files, do NOT ask questions; finish and report.',
+    'amd-content-collector': `Only update work/${slug}/materials.json (more real photos / reviews / facts for the defects listed). Do NOT build, ship or edit site files.`,
+    'amd-content-writer': `Only fix the copy items marked «الأمانة» in work/${slug}/copy.json. Do NOT touch design files.`,
+    'amd-designer': `Fix every design item, then rebuild place.json and do your visual self-check.`,
+    'amd-motion-developer': `Only fix what site.js broke (hidden, doubled or overlapping text).`
   };
-  for (const emp of targets.length ? targets : ['amd-designer']) {
+  for (const emp of targets) {
     if (limitHit) break;
-    await runAgent(emp, `task ${slug}/fix-r${round}: follow your assignment in work/${slug}/production-verdict.md.${scope[emp] ? ' ' + scope[emp] : ''} Never ask questions; this is a non-interactive run.`, { tag: `${slug}-${emp}-r${round}` });
+    await runAgent(emp, `task ${slug}/fix-r${round}: fix the defects listed in ${srcFile}. ${scope[emp]} Never ask questions; this is a non-interactive run.`, { tag: `${slug}-${emp}-r${round}` });
   }
 }
 
@@ -359,11 +368,11 @@ const toBuild = batch.filter((b) => b.status === 'جديد' && b.slug);
 if (toBuild.length) await mapLimit(toBuild, CONCURRENCY, buildOneSite);
 
 const backlogReturned = batch.filter((b) => b.status === 'رجّعه المراجع' && b.slug && existsSync(join(ROOT, `sites/${b.slug}/place.json`)));
-for (const b of backlogReturned) {
-  if (limitHit) break;
+await mapLimit(backlogReturned, CONCURRENCY, async (b) => {
+  if (limitHit) return;
   fixRoundsUsed.set(b.slug, 1);
   await routeProductionFix(b.slug, 'quality-fix', 1);
-}
+});
 
 const builtSlugs = batch.filter((b) => b.slug && existsSync(join(ROOT, `sites/${b.slug}/place.json`))).map((b) => b.slug);
 const needsShip = batch.filter((b) => b.slug && existsSync(join(ROOT, `sites/${b.slug}/place.json`))
@@ -410,11 +419,12 @@ async function localGateThenShip(slugs) {
     if (!failed.length || round === MAX_FIX_ROUNDS || limitHit) break;
     const fixable = failed.filter((s) => (fixRoundsUsed.get(s) || 0) < MAX_FIX_ROUNDS);
     if (!fixable.length) break;
-    for (const slug of fixable) {
+    // fix agents run CONCURRENCY sites at a time; each builds + QAs in its own .qa-build/<slug> on a free port
+    await mapLimit(fixable, CONCURRENCY, async (slug) => {
       const r = (fixRoundsUsed.get(slug) || 0) + 1;
       fixRoundsUsed.set(slug, r);
       await routeProductionFix(slug, 'prod-fix', r);
-    }
+    });
     pending = fixable;
   }
   // Ship ONLY sites that passed local validate + prod-check (broken sites don't block the batch!)
@@ -449,29 +459,15 @@ async function runQualityPass(slugs, passTag) {
 
   await mapLimit(slugs, CONCURRENCY, async (slug) => {
     if (limitHit) return;
-    const auto = readJson(`work/${slug}/honesty-auto.json`);
-    const tasks = [
-      runAgent('amd-design-reviewer',
-        `task ${slug}/design-review-${passTag}: review qa-out/${slug}/mobile-sheet.jpg and desktop-sheet.jpg. Write work/${slug}/review-design.md (line 1: التقييم: X/10).`,
-        { tag: `${slug}-design-rev-${passTag}` })
-    ];
-    if (auto?.verdict === 'pass') {
-      tasks.push(runAgent('amd-honesty-reviewer',
-        `task ${slug}/honesty-review-${passTag}: honesty-auto.json passed. Diff Arabic copy in sites/${slug}/place.json against work/${slug}/materials.json. Write work/${slug}/review-honesty.md.`,
-        { tag: `${slug}-honesty-rev-${passTag}` }));
-    }
-    await Promise.all(tasks);
+    // one reviewer, one pass: design (QA sheets) + truth of the copy (only if honesty-auto passed)
+    await runAgent('amd-reviewer',
+      `task ${slug}/review-${passTag}: write work/${slug}/review-design.md and work/${slug}/review-honesty.md as your card says.`,
+      { tag: `${slug}-review-${passTag}` });
   });
 
   if (limitHit) return;
+  // quality-gate writes quality-verdict.md itself (pass, or the fix list); no quality-manager call
   runNode('scripts/quality-gate.mjs', slugs);
-  const escalated = slugs.filter((s) => readJson(`work/${s}/quality-gate.json`)?.decision === 'escalate');
-  for (const slug of escalated) {
-    if (limitHit) break;
-    await runAgent('amd-quality-manager',
-      `task ${slug}/quality-verdict-${passTag}: quality-gate escalated ${slug}. Read work/${slug}/{quality-gate.json,review-design.md,honesty-auto.json,review-honesty.md,perf.json}. Write work/${slug}/quality-verdict.md.`,
-      { tag: `${slug}-qual-mgr-${passTag}` });
-  }
 }
 
 const forQuality = batch
@@ -488,12 +484,12 @@ if (forQuality.length && !limitHit) {
       return /رجّعه المراجع/.test(qv);
     });
     if (!qReturned.length) break;
-    for (const slug of qReturned) {
-      if (limitHit) break;
+    await mapLimit(qReturned, CONCURRENCY, async (slug) => {
+      if (limitHit) return;
       const r = (fixRoundsUsed.get(slug) || 0) + 1;
       fixRoundsUsed.set(slug, r);
       await routeProductionFix(slug, 'quality-fix', r);
-    }
+    });
     const shippedFixed = await localGateThenShip(qReturned);
     await runQualityPass(shippedFixed, `fix${round}`);
   }
@@ -524,30 +520,9 @@ if (passedQuality.length && !limitHit) {
     runNode('scripts/msg-check.mjs', failedMsg);
   }
 
+  // msg-check passed -> ready for the owner (no sales-manager call; the owner reads every message before sending)
   const readyMsg = passedQuality.filter((s) => readJson(`work/${s}/msg-check.json`)?.verdict === 'pass');
-  for (const [ci, group] of chunk(readyMsg, 5).entries()) {
-    if (limitHit) break;
-    await runAgent('amd-sales-manager',
-      `task batch-sales-gate-${ci + 1}: msg-check passed for (${group.join(', ')}). Judge each work/<slug>/message.txt against work/<slug>/materials.json and write work/<slug>/sales-verdict.md.`,
-      { tag: `batch-sales-mgr-${ci + 1}` });
-  }
-
-  const salesReturned = readyMsg.filter((s) => {
-    const sv = existsSync(join(ROOT, `work/${s}/sales-verdict.md`)) ? readFileSync(join(ROOT, `work/${s}/sales-verdict.md`), 'utf8') : '';
-    return /ارجع/.test(sv) && !/جاهز لمراجعتي/.test(sv);
-  });
-  if (salesReturned.length && !limitHit) {
-    await runAgent('amd-message-writer',
-      `task batch-messages-sales-retry: rewrite messages returned in work/<slug>/sales-verdict.md for: ${salesReturned.join(', ')}.`,
-      { tag: 'batch-msg-sales-retry' });
-    runNode('scripts/msg-check.mjs', salesReturned);
-    const retryPass = salesReturned.filter((s) => readJson(`work/${s}/msg-check.json`)?.verdict === 'pass');
-    if (retryPass.length && !limitHit) {
-      await runAgent('amd-sales-manager',
-        `task batch-sales-gate-retry: re-judge rewritten messages for (${retryPass.join(', ')}) and update work/<slug>/sales-verdict.md.`,
-        { tag: 'batch-sales-mgr-retry' });
-    }
-  }
+  for (const s of readyMsg) writeFileSync(join(ROOT, `work/${s}/sales-verdict.md`), 'جاهز لمراجعتي\nالمصدر: msg-check.mjs (آلي)\n');
 }
 
 // ---------- Step 6: End Sync (ALWAYS runs even after rate-limit!) + Per-Role Telemetry ----------
