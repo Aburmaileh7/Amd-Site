@@ -47,6 +47,8 @@ const sourceLabel = allGoogle ? `من مراجعات ${p.rating?.source || 'Goog
 
   .rev__rail { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px var(--gutter) 24px; scrollbar-width: thin; cursor: grab; }
   .rev__rail:active { cursor: grabbing; }
+  /* the next card peeks in at the far (left) edge: fade it so it reads as "scroll for more", not a clipped card */
+  .rev__rail { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 56px); mask-image: linear-gradient(to right, transparent 0, #000 56px); }
   .card { flex: none; width: min(84vw, 400px); scroll-snap-align: start; margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 26px; display: grid; gap: 16px; align-content: start; }
   .card blockquote { margin: 0; font-size: 1.05rem; line-height: 1.9; }
   .card blockquote::before { content: "”"; display: block; font-family: var(--font-d); font-size: 3rem; line-height: .6; color: var(--glow); margin-bottom: 6px; }

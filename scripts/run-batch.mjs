@@ -366,7 +366,10 @@ for (const b of backlogReturned) {
 }
 
 const builtSlugs = batch.filter((b) => b.slug && existsSync(join(ROOT, `sites/${b.slug}/place.json`))).map((b) => b.slug);
-const needsShip = batch.filter((b) => b.slug && ['جديد', 'رجّعه المراجع'].includes(b.status) && existsSync(join(ROOT, `sites/${b.slug}/place.json`))).map((b) => b.slug);
+const needsShip = batch.filter((b) => b.slug && existsSync(join(ROOT, `sites/${b.slug}/place.json`))
+  && (['جديد', 'رجّعه المراجع'].includes(b.status)
+    // a site whose last prod-check returned would otherwise sit outside every pass forever
+    || readJson(`work/${b.slug}/prod-check.json`)?.verdict === 'return')).map((b) => b.slug);
 
 // ---------- Step 3: Local Pre-Push Gate (validate + ONLY_SLUGS build + QA + prod-check --local) BEFORE GitHub Push! ----------
 function localCheckSlugs(slugs) {

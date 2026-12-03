@@ -83,7 +83,7 @@ for (const slug of slugs) {
     const total = await page.evaluate(() => document.documentElement.scrollHeight);
     for (let i = 1; i <= 6; i++) {
       await page.evaluate((y) => window.scrollTo(0, y), Math.round(total * i / 7));
-      await page.waitForTimeout(1100);
+      await page.waitForTimeout(2100); // count-ups run 1.8s: never shoot a half-counted number
       buffers.push(await page.screenshot({ ...(keepSlices ? { path: `${out}/${vp}-${i}.png` } : {}) }));
     }
     await buildSheet(buffers, cols, cw, ch, `${out}/${vp}-sheet.jpg`);

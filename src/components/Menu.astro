@@ -15,7 +15,7 @@ const price = (n) => Number(n).toFixed(decimals);
         {m.eyebrow && <p class="eyebrow" data-reveal>{m.eyebrow}</p>}
         <h2 id="menu-title" class="menu__title"><span data-line><span>{m.title || 'المنيو'}</span></span></h2>
       </div>
-      {m.note && <p class="menu__sample" data-reveal><span class="dot" aria-hidden="true"></span>{m.note}</p>}
+      {m.note && <p class="menu__sample" data-reveal dir="auto"><span class="dot" aria-hidden="true"></span>{m.note}</p>}
     </div>
 
     <div class={`tabs ${m.categories.length < 2 ? 'tabs--single' : ''}`} role="tablist" aria-label="أقسام المنيو" data-menu-tabs data-reveal>
@@ -43,7 +43,7 @@ const price = (n) => Number(n).toFixed(decimals);
             {c.items.map((it) => (
               <li class="item" data-item>
                 <div class="item__row">
-                  <h3 class="item__name">{it.name}</h3>
+                  <h3 class="item__name" dir="auto">{it.name}</h3>
                   {priced && it.price != null && <span class="item__lead" aria-hidden="true"></span>}
                   {priced && it.price != null && <p class="item__price"><span class="ltr">{price(it.price)}</span> <span class="cur">{m.currency}</span></p>}
                 </div>
@@ -78,6 +78,8 @@ const price = (n) => Number(n).toFixed(decimals);
   /* tabs */
   .tabs { position: relative; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); margin-bottom: clamp(28px, 4vw, 48px); }
   .tabs::-webkit-scrollbar { display: none; }
+  /* more tabs past the edge: fade the far edge (left, in RTL; the gradient starts there) so it reads as "scroll", not "cut off" */
+  @media (max-width: 760px) { .tabs { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 36px); mask-image: linear-gradient(to right, transparent 0, #000 36px); } }
   .tabs--single { display: none; }
   .tabs button { flex: none; background: none; border: 0; color: var(--muted); font-family: var(--font-ui); font-size: clamp(1rem, 2.4vw, 1.25rem); padding: 14px 18px 18px; cursor: pointer; display: inline-flex; gap: 8px; align-items: baseline; transition: color .3s; }
   .tabs button:hover { color: var(--ink); }

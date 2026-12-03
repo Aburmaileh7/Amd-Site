@@ -15,7 +15,7 @@ const badge = img && (img.file ? (img.credit || 'صورة حقيقية للمك�
   )}
 
   <div class="wrap visit__inner">
-    <p class="eyebrow" data-reveal>زيارتنا</p>
+    <p class="eyebrow visit__eyebrow" data-reveal>زيارتنا</p>
     <h2 id="visit-title" class="visit__title"><span data-line><span>{p.address || p.area || p.name}</span></span></h2>
 
     <div class="visit__cols">
@@ -55,6 +55,7 @@ const badge = img && (img.file ? (img.credit || 'صورة حقيقية للمك�
   .visit__badge { position: absolute; top: 16px; inset-inline-start: auto; inset-inline-end: 16px; bottom: auto; z-index: 1; }
   .visit__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--bg) 0%, rgba(var(--bg-rgb), .78) 30%, rgba(var(--bg-rgb), .86) 70%, var(--bg) 100%); }
   .visit__inner { display: grid; gap: 18px; }
+  .visit__eyebrow { justify-self: start; } /* as wide as its word, so it never sits under the photo badge */
   .visit__title { font-size: clamp(2.6rem, 9vw, 6.5rem); font-weight: var(--display-weight); letter-spacing: normal; }
   .visit__cols { display: grid; gap: 32px; margin-top: 32px; }
   @media (min-width: 860px) { .visit__cols { grid-template-columns: 1fr 1fr auto; align-items: end; } }

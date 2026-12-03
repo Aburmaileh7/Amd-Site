@@ -53,7 +53,8 @@ for (const slug of slugs) {
 
   const score = parseDesignScore(designMd);
   if (score == null) reasons.push('design score not found in review-design.md');
-  else if (score < 8) reasons.push(`design score ${score}/10 < 8`);
+  // demo sites: 7/10 is enough (owner decision 2026-11-28); a real sale gets a full polish pass anyway
+  else if (score < 7) reasons.push(`design score ${score}/10 < 7`);
 
   const autoPass = reasons.length === 0;
   const decision = autoPass ? 'اجتاز' : 'escalate';

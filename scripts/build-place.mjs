@@ -118,6 +118,30 @@ let place = prune({
 });
 place = merge(place, ch.overrides || {});
 
+// one photo file in one slot only: the same photo twice reads as a thin, template-made site
+{
+  const slots = [['hero', place.hero?.image], ['visit', place.visit?.image], ['amenities', place.amenities?.image],
+    ...(place.story?.items || []).map((it, i) => [`story ${i + 1}`, it.image]),
+    ...(place.menu?.categories || []).map((c, i) => [`menu ${c.id || i + 1}`, c.image])].filter(([, k]) => k);
+  const byFile = new Map();
+  for (const [slot, key] of slots) {
+    const img = place.images?.[key]; const id = img?.file || img?.id || key;
+    byFile.set(id, [...(byFile.get(id) || []), slot]);
+  }
+  for (const [id, used] of byFile) if (used.length > 1) errs.push(`photo "${id}" is used ${used.length}× (${used.join(', ')}): give each slot its own photo, or leave a slot without one`);
+}
+// a rating or review count written in the copy must be the real one (the page also shows place.rating)
+if (place.rating) {
+  const text = JSON.stringify([place.hero, place.story, place.marquee, place.amenities, place.visit]);
+  for (const m of text.matchAll(/(?<![\d.])([1-5])[.٫]([0-9])(?![\d.])/g)) {
+    if (Number(`${m[1]}.${m[2]}`) !== Number(place.rating.value)) errs.push(`copy says rating ${m[1]}.${m[2]} but the real rating is ${Number(place.rating.value).toFixed(1)}`);
+  }
+  for (const m of text.matchAll(/(\d[\d,]*)\s*(?:تقييم|مراجع)/g)) {
+    const n = Number(m[1].replace(/,/g, ''));
+    if (n > 20 && n !== Number(place.rating.count)) errs.push(`copy says ${m[1]} reviews but the real count is ${place.rating.count}`);
+  }
+}
+
 const { errors, warn } = checkPlace(place, slug);
 errors.push(...errs);
 // every listed section must have content, or it renders empty
