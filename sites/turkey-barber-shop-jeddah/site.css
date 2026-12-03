@@ -332,3 +332,42 @@ html[data-site="turkey-barber-shop-jeddah"] {
 [data-site="turkey-barber-shop-jeddah"] .tabs > .tabs__ink { min-height: 0; display: block; padding: 0; }
 [data-site="turkey-barber-shop-jeddah"] .hero__title, [data-site="turkey-barber-shop-jeddah"] .hero__title * { font-weight: 700; }
 [data-site="turkey-barber-shop-jeddah"] .hero__title .ltr { font-weight: 800; }
+
+/* ---- fix r6 (production-verdict fix-r2) ---- */
+[data-site="turkey-barber-shop-jeddah"] .hero__side .photo, [data-site="turkey-barber-shop-jeddah"] .hero__side figure { height: 100%; margin: 0; }
+[data-site="turkey-barber-shop-jeddah"] .hero__side img { width: 100%; height: 100%; object-fit: cover; display: block; }
+[data-site="turkey-barber-shop-jeddah"] .panel, [data-site="turkey-barber-shop-jeddah"] .story__track, [data-site="turkey-barber-shop-jeddah"] .story__pin { min-height: 0 !important; }
+[data-site="turkey-barber-shop-jeddah"] .panel { padding-block: 14px; gap: 14px; }
+[data-site="turkey-barber-shop-jeddah"] .story { padding-block: 16px 0; }
+[data-site="turkey-barber-shop-jeddah"] .story + .proof, [data-site="turkey-barber-shop-jeddah"] .rev + .story { margin-top: 0; }
+[data-site="turkey-barber-shop-jeddah"] .panel__text, [data-site="turkey-barber-shop-jeddah"] .panel__text p { font-size: 16px; line-height: 1.8; color: #1D1E22; }
+[data-site="turkey-barber-shop-jeddah"] .card blockquote, [data-site="turkey-barber-shop-jeddah"] .card p { font-size: 16px; color: #1D1E22; }
+[data-site="turkey-barber-shop-jeddah"] .card__meta, [data-site="turkey-barber-shop-jeddah"] .card footer, [data-site="turkey-barber-shop-jeddah"] .card cite, [data-site="turkey-barber-shop-jeddah"] .small { font-size: 14px; color: #3F4046; }
+[data-site="turkey-barber-shop-jeddah"] .hero__intro, [data-site="turkey-barber-shop-jeddah"] .hero__rating, [data-site="turkey-barber-shop-jeddah"] .menu__foot, [data-site="turkey-barber-shop-jeddah"] .amen__list p { font-size: 16px; }
+[data-site="turkey-barber-shop-jeddah"] .visit .small, [data-site="turkey-barber-shop-jeddah"] .visit .label { color: #FFFFFF; font-size: 14px; }
+/* services tags: plain text */
+[data-site="turkey-barber-shop-jeddah"] .mentions li { padding: 2px 0; background: none; border: 0; border-radius: 0; font-size: 16px; font-weight: 700; color: var(--ink); }
+[data-site="turkey-barber-shop-jeddah"] .mentions li::before, [data-site="turkey-barber-shop-jeddah"] .mentions li::after { content: none; display: none; }
+[data-site="turkey-barber-shop-jeddah"] .mentions ul { gap: 6px 22px; }
+/* hours: day | time, aligned */
+[data-site="turkey-barber-shop-jeddah"] .hours { display: block; margin: 0; }
+[data-site="turkey-barber-shop-jeddah"] .hours > div {
+  display: grid; grid-template-columns: minmax(120px, max-content) 1fr; column-gap: 20px; align-items: baseline;
+  padding-block: 12px; margin: 0; border-bottom: 1px solid rgba(255,255,255,.28); text-align: start;
+}
+[data-site="turkey-barber-shop-jeddah"] .hours dt { font-weight: 700; margin: 0; }
+[data-site="turkey-barber-shop-jeddah"] .hours dd { margin: 0; text-align: start; }
+/* review rail: edge fade at the side with more cards */
+[data-site="turkey-barber-shop-jeddah"] .rev__rail::after {
+  content: ""; position: sticky; inset-inline-end: 0; flex: 0 0 0; width: 0; align-self: stretch;
+  margin-inline-start: -14px; box-shadow: 0 0 22px 16px rgba(var(--bg-rgb), .96); pointer-events: none;
+}
+@media (max-width: 899px) {
+  [data-site="turkey-barber-shop-jeddah"] .site-header nav a:not(.header-call), [data-site="turkey-barber-shop-jeddah"] .site-header .nav-btn { display: none; }
+  [data-site="turkey-barber-shop-jeddah"] .site-header .brand {
+    white-space: normal; overflow: visible; text-overflow: clip; max-width: none; flex: 1 1 auto;
+    font-size: .9rem; line-height: 1.35; display: block;
+  }
+  [data-site="turkey-barber-shop-jeddah"] .site-header .brand * { white-space: normal; }
+  [data-site="turkey-barber-shop-jeddah"] .site-header__in { gap: 10px; }
+}

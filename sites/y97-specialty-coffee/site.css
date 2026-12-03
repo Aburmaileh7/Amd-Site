@@ -36,21 +36,6 @@ html[data-site="y97-specialty-coffee"] .hero__headline{
 html[data-site="y97-specialty-coffee"] .hero__intro{color:var(--ink);line-height:1.65}
 html[data-site="y97-specialty-coffee"] .eyebrow{color:var(--kilim);letter-spacing:normal}
 
-/* ---------- hero: the photo hangs in a kilim frame, like the rugs on the wall ---------- */
-html[data-site="y97-specialty-coffee"] .hero__side{
-  position:relative;padding:clamp(12px,1.4vw,18px);background:var(--band);
-  border-radius:0;overflow:hidden
-}
-html[data-site="y97-specialty-coffee"] .hero__side .photo{
-  border-radius:0;aspect-ratio:4/5;outline:clamp(4px,.5vw,6px) solid var(--wool);outline-offset:0
-}
-html[data-site="y97-specialty-coffee"] .hero__side .photo img{object-position:50% 45%!important}
-/* fringe: the tassels at the foot of a kilim */
-html[data-site="y97-specialty-coffee"] .hero__side::after{
-  content:"";position:absolute;inset-inline:clamp(12px,1.4vw,18px);bottom:0;height:clamp(6px,.7vw,9px);
-  background:repeating-linear-gradient(90deg,var(--wool) 0 2px,transparent 2px 6px);pointer-events:none
-}
-
 /* ---------- buttons: square like a rug's corner ---------- */
 html[data-site="y97-specialty-coffee"] .btn{border-radius:0;font-family:var(--font-ui)}
 html[data-site="y97-specialty-coffee"] .btn--ghost{border-color:rgba(var(--ink-rgb),.35);color:var(--ink)}
@@ -127,7 +112,6 @@ html[data-site="y97-specialty-coffee"] .visit__title{font-weight:500;line-height
 
 @media (max-width:899px){
   html[data-site="y97-specialty-coffee"]{--band-size:18px}
-  html[data-site="y97-specialty-coffee"] .hero__side .photo{aspect-ratio:4/5}
 }
 
 /* ===== round-1 fixes ===== */
@@ -199,24 +183,6 @@ html[data-site="y97-specialty-coffee"] .visit__badge{
 }
 html[data-site="y97-specialty-coffee"] .visit .btn--ghost{color:#fff;border-color:rgba(255,255,255,.6)}
 
-/* ===== round-2 fixes ===== */
-/* hero: photo first and above the fold on phones, large and centred on desktop */
-html[data-site="y97-specialty-coffee"] .hero--split{align-items:center}
-html[data-site="y97-specialty-coffee"] .hero--split .hero__side{order:-1;margin-inline:auto;width:100%}
-@media (max-width:899px){
-  html[data-site="y97-specialty-coffee"] .hero--split{display:flex;flex-direction:column;padding-block-start:12px;gap:20px}
-  html[data-site="y97-specialty-coffee"] .hero__side{max-width:100%}
-  html[data-site="y97-specialty-coffee"] .hero__side .photo{aspect-ratio:auto;height:38vh;min-height:200px;max-height:40vh}
-  html[data-site="y97-specialty-coffee"] .hero__side .photo img{height:100%;width:100%;object-fit:cover}
-}
-@media (min-width:900px){
-  html[data-site="y97-specialty-coffee"] .hero--split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center;justify-items:stretch}
-  html[data-site="y97-specialty-coffee"] .hero--split .hero__side{order:0;max-width:640px;margin-inline:auto}
-  html[data-site="y97-specialty-coffee"] .hero__side .photo{aspect-ratio:4/5;max-height:78vh}
-}
-html[data-site="y97-specialty-coffee"] .hero__headline{font-size:clamp(32px,4.6vw,64px)}
-html[data-site="y97-specialty-coffee"] .hero__intro{font-size:max(17px,1.05em)}
-
 /* story numbers: dark red ink */
 html[data-site="y97-specialty-coffee"] .panel__time,
 html[data-site="y97-specialty-coffee"] .panel__time span{color:var(--kilim-deep);opacity:1;font-weight:600}
@@ -244,15 +210,6 @@ html[data-site="y97-specialty-coffee"] .card::before{inset-inline-start:auto;lef
 html[data-site="y97-specialty-coffee"] .card blockquote,
 html[data-site="y97-specialty-coffee"] .card p{direction:ltr;text-align:left;font-size:17px;line-height:1.7}
 html[data-site="y97-specialty-coffee"] .rev__head{padding-inline:var(--gutter)}
-
-/* menu: plain kilim panels carry a solid dark caption so ink always reads */
-html[data-site="y97-specialty-coffee"] .panel-m__caption{
-  background:rgba(27,23,20,.92);color:#fff;padding:14px 18px;position:relative;overflow:visible
-}
-html[data-site="y97-specialty-coffee"] .panel-m__name{color:#fff;font-size:clamp(22px,2.4vw,30px);line-height:1.4}
-html[data-site="y97-specialty-coffee"] .panel-m__tag{color:#F6EBDD}
-html[data-site="y97-specialty-coffee"] .panel-m__visual{min-height:0}
-html[data-site="y97-specialty-coffee"] .panel-m__plain{min-height:120px;font-size:0;color:transparent}
 
 /* story stack: nothing clipped, gaps steady */
 html[data-site="y97-specialty-coffee"] .story .panel{overflow:visible}
@@ -385,3 +342,27 @@ html[data-site="y97-specialty-coffee"] .visit__inner{text-shadow:0 1px 10px rgba
 html[data-site="y97-specialty-coffee"] .visit .eyebrow{color:var(--duck);font-size:max(16px,1em);font-weight:600}
 html[data-site="y97-specialty-coffee"] .visit__bg .photo__badge{display:none}
 html[data-site="y97-specialty-coffee"] .visit__badge{margin:0 var(--gutter) 12px;width:fit-content}
+
+/* ===== fix-r2 ===== */
+/* desktop hero: small portrait photo is never stretched full-bleed (it blurred); it sits sharp on one side */
+@media (min-width:900px){
+  html[data-site="y97-specialty-coffee"] .hero{background:var(--night,#1B1714)}
+  html[data-site="y97-specialty-coffee"] .hero__media{inset:0 auto 0 0;width:42%}
+  html[data-site="y97-specialty-coffee"] .hero__media img,
+  html[data-site="y97-specialty-coffee"] .hero__media .photo{transform:none!important;object-position:50% 70%}
+  html[data-site="y97-specialty-coffee"] .hero__shade{background:linear-gradient(90deg,rgba(27,23,20,.15) 0,rgba(27,23,20,.15) 38%,rgba(27,23,20,0) 42%)!important}
+  html[data-site="y97-specialty-coffee"] .hero__content{max-width:50%;margin-inline:0 var(--gutter)}
+  html[data-site="y97-specialty-coffee"] .rev__rail{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+/* menu: readable currency, full-width call button, non-clickable tags */
+html[data-site="y97-specialty-coffee"] .item__price .cur{font-size:14px;opacity:1;margin-inline-start:4px}
+html[data-site="y97-specialty-coffee"] .menu .btn,
+html[data-site="y97-specialty-coffee"] .menu__foot .btn{display:flex;width:100%;justify-content:center}
+html[data-site="y97-specialty-coffee"] .proof .mentions li,
+html[data-site="y97-specialty-coffee"] .proof .mentions span{cursor:default;pointer-events:none;border-style:dashed;border-width:1px;background:transparent}
+/* tabs: scroll instead of clipping on phones */
+html[data-site="y97-specialty-coffee"] .tabs{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+html[data-site="y97-specialty-coffee"] .tabs>*{flex:0 0 auto;white-space:nowrap}
+/* visit: stronger veil, phone isolated LTR */
+html[data-site="y97-specialty-coffee"] .visit__shade{background:rgba(20,16,13,.78)!important}
+html[data-site="y97-specialty-coffee"] .visit .phone{direction:ltr;unicode-bidi:isolate}

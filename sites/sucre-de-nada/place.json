@@ -5,7 +5,7 @@
   "theme": "bakery_cream",
   "approved": false,
   "agency": "Amd web",
-  "data_source": "Google Maps (Apify place data, maps.json); menu from Ananinja listing; photos from the Google Maps listing",
+  "data_source": "بيانات المكان من خرائط Google، والقائمة من Ananinja، والصور من صفحة المكان على خرائط Google",
   "layout": {
     "hero": "split",
     "story": "stack"
@@ -94,111 +94,111 @@
     "kind": "products",
     "sample": false,
     "title": "قائمة الحلويات",
-    "note": "Real menu from the Ananinja delivery listing. Mini sizes shown. Prices may have changed since the listing was read; the page has no date.",
+    "note": "القائمة من Ananinja، وقد تتغيّر الأسعار.",
     "currency": "ر.س",
     "foot": "المقاسات الأكبر متوفرة، وللطلب والاستفسار",
     "categories": [
       {
         "id": "cakes",
-        "title": "Cake (Mini)",
+        "title": "كيك (ميني)",
         "tagline": "ماتيلدا والجزر والفانيلا",
         "image": "menu-cakes",
         "items": [
           {
-            "name": "Matilda Cake - Mini",
+            "name": "كيكة ماتيلدا (Matilda) - ميني",
             "desc": "إسفنج وكريمة ناعمة، وليست شديدة الحلاوة كما كتب أحد الزبائن.",
             "price": 45,
             "mentioned": true
           },
           {
-            "name": "Crispy Chocolate Cake - Mini",
+            "name": "كيكة الشوكولاتة المقرمشة (Crispy Chocolate) - ميني",
             "price": 45
           },
           {
-            "name": "Carrot Cake - Mini",
+            "name": "كيكة الجزر (Carrot) - ميني",
             "desc": "ذكره زبائن في تقييماتهم.",
             "price": 45,
             "mentioned": true
           },
           {
-            "name": "Vanilla Bean Cake - Mini",
+            "name": "كيكة حبوب الفانيلا (Vanilla Bean) - ميني",
             "price": 40
           },
           {
-            "name": "Mango Tres Leches - Mini",
+            "name": "مانجو تريس ليتشيس (Tres Leches) - ميني",
             "price": 37
           }
         ]
       },
       {
         "id": "cheesecake",
-        "title": "Cheesecake (Mini)",
+        "title": "تشيز كيك (ميني)",
         "tagline": "مانجو ولندن ولوتس",
         "image": "menu-cheesecake",
         "items": [
           {
-            "name": "Mango Cheesecake - Mini",
+            "name": "تشيز كيك المانجو (Mango) - ميني",
             "desc": "ذكره زبائن في تقييماتهم.",
             "price": 56,
             "mentioned": true
           },
           {
-            "name": "London Cheesecake - Mini",
+            "name": "تشيز كيك لندن (London) - ميني",
             "desc": "ذكره زبائن في تقييماتهم.",
             "price": 56,
             "mentioned": true
           },
           {
-            "name": "Lotus Cheesecake - Mini",
+            "name": "تشيز كيك لوتس (Lotus) - ميني",
             "desc": "ذكره زبائن في تقييماتهم.",
             "price": 58,
             "mentioned": true
           },
           {
-            "name": "Crispy Chocolate Cheesecake - Mini",
+            "name": "تشيز كيك الشوكولاتة المقرمشة (Crispy Chocolate) - ميني",
             "price": 55
           }
         ]
       },
       {
         "id": "pies",
-        "title": "Pies (Mini)",
+        "title": "بايات (ميني)",
         "tagline": "بانوفي وآبل وبيكان",
         "items": [
           {
-            "name": "Banoffee Pie - Mini",
+            "name": "بانوفي باي (Banoffee) - ميني",
             "desc": "قشرة وموز وكريمة وكراميل؛ ذكره عدة زبائن في تقييماتهم.",
             "price": 50,
             "mentioned": true
           },
           {
-            "name": "Apple Pie - Mini",
+            "name": "آبل باي (Apple) - ميني",
             "desc": "ذكره زبائن في تقييماتهم.",
             "price": 40,
             "mentioned": true
           },
           {
-            "name": "Pecan Pie - Mini",
+            "name": "بيكان باي (Pecan) - ميني",
             "price": 50
           }
         ]
       },
       {
         "id": "small",
-        "title": "Trifles and small bakes",
+        "title": "تريفل وحلويات صغيرة",
         "tagline": "حلويات صغيرة",
         "image": "menu-small",
         "items": [
           {
-            "name": "Mango Trifle - Mini",
+            "name": "تريفل المانجو (Mango Trifle) - ميني",
             "price": 40
           },
           {
-            "name": "Creme Brulee - Mini",
+            "name": "كريم بروليه (Crème Brûlée) - ميني",
             "price": 40
           },
           {
-            "name": "Brownies",
+            "name": "براونيز (Brownies)",
             "price": 20
           }
         ]
@@ -218,31 +218,31 @@
     {
       "author": "Iyad K.",
       "stars": 5,
-      "text": "Excellent bakery with truly outstanding desserts. Their banoffee pie is easily the best in town — fresh, rich, perfectly balanced, and absolutely delicious. The crust, banana, cream, and caramel all come together beautifully without being too heavy.",
+      "text": "بانوفي باي طازج وغني ومتوازن، والقشرة والموز والكريمة والكراميل تجتمع معًا من غير ثقل.",
       "source_ref": "Ci9DQUlRQUNvZENodHljRjlvT2xaRGFWbGhaWHBZVlVSRmNYWkdVMmQ1WWxSRFVFRRAB"
     },
     {
       "author": "Ama G.",
       "stars": 5,
-      "text": "The Matilda cake was AMAZING!!! the sponge was very sponge the frosting was so smooth!!! was sooo delicious!!!!!! & not too sweet!!!!!!! ❣️❣️ would definitely order again",
+      "text": "كيكة ماتيلدا كانت رائعة: الإسفنج رطب والكريمة ناعمة وليست شديدة الحلاوة. سأطلبها مرة أخرى.",
       "source_ref": "Ci9DQUlRQUNvZENodHljRjlvT2pJdFQzbHlUR2c1UTJkUGRFZHhRalJITms0NGNYYxAB"
     },
     {
       "author": "Donna O.",
       "stars": 5,
-      "text": "The place is very cozy and relaxing. It's like an italian or french ambiance. The cakes are superb! But our favorite is the Banoffee pie, the mango cheesecake is delicious as well. They have a wide variety of cakes that will soothe you palate. Heaven for people with sweet…",
+      "text": "المكان دافئ وهادئ بأجواء تشبه المقاهي الإيطالية أو الفرنسية. المفضّل عندنا البانوفي باي، وتشيز كيك المانجو لذيذ أيضًا.",
       "source_ref": "ChdDSUhNMG9nS0VJQ0FnSURtMkwtZ3hRRRAB"
     },
     {
       "author": "Aminuddin S.",
       "stars": 5,
-      "text": "Hi it was an amazing evening with lovely cakes. I tried carrot cake and chocolate cake it was outstanding quality and fresh. Keep going and best luck",
+      "text": "كانت أمسية جميلة. جرّبت كيكة الجزر وكيكة الشوكولاتة، والجودة ممتازة والطعم طازج.",
       "source_ref": "Ci9DQUlRQUNvZENodHljRjlvT25kRGQwUXpTemR1TlhsbGJuTXhUbWhYYlRsSFJFRRAB"
     },
     {
       "author": "Hasan H.",
       "stars": 5,
-      "text": "The cakes are so good that when three of us go together we order four cakes ! I tried many of their cakes including Orange Cake, Lemon Cake, Saint Sébastien ( Basque) Cake, Chocolate Cake, Berries Cake, Carrot Cake and more. The place is small and feels like a family business…",
+      "text": "الكيك عندهم جيد لدرجة أننا إذا ذهبنا ثلاثة طلبنا أربع قطع. المكان صغير ويشبه مشروعًا عائليًا.",
       "source_ref": "ChZDSUhNMG9nS0VJQ0FnSUNCdXAzMk1nEAE"
     }
   ],
@@ -295,14 +295,14 @@
   },
   "images": {
     "hero": {
-      "file": "hero-dish.jpg",
-      "alt": "صورة كيكة بيضاء الكساء تحت غطاء زجاجي",
+      "file": "facade-sign.jpg",
+      "alt": "صورة واجهة المحل بلافتة Sucre de Nada ونوافذ العرض",
       "source_url": "https://www.google.com/maps/search/?api=1&query=Sucre%20de%20Nada%20-%20%D8%B3%D9%83%D8%B1%20%D8%A7%D9%84%D9%86%D8%AF%D9%89&query_place_id=ChIJe0cJcQvQwxURhGSf74k_H-0",
       "credit": "من خرائط Google"
     },
     "story-banoffee": {
-      "file": "display-cakes.jpg",
-      "alt": "صورة واجهة عرض فيها تشيز كيك وكيك بالتوت",
+      "file": "cheesecake-minis.jpg",
+      "alt": "صورة علب تشيز كيك صغيرة بالتوت والفواكه في واجهة زجاجية",
       "source_url": "https://www.google.com/maps/search/?api=1&query=Sucre%20de%20Nada%20-%20%D8%B3%D9%83%D8%B1%20%D8%A7%D9%84%D9%86%D8%AF%D9%89&query_place_id=ChIJe0cJcQvQwxURhGSf74k_H-0",
       "credit": "من خرائط Google"
     },
@@ -337,14 +337,20 @@
       "credit": "من خرائط Google"
     },
     "menu-cheesecake": {
-      "file": "cheesecake-minis.jpg",
-      "alt": "صورة علب تشيز كيك صغيرة بالتوت والفواكه في واجهة زجاجية",
+      "file": "display-cakes.jpg",
+      "alt": "صورة واجهة عرض فيها تشيز كيك وكيك بالتوت",
       "source_url": "https://www.google.com/maps/search/?api=1&query=Sucre%20de%20Nada%20-%20%D8%B3%D9%83%D8%B1%20%D8%A7%D9%84%D9%86%D8%AF%D9%89&query_place_id=ChIJe0cJcQvQwxURhGSf74k_H-0",
       "credit": "من خرائط Google"
     },
     "menu-small": {
       "file": "dessert-bowl.jpg",
       "alt": "صورة كأس حلوى فيها مانجو وكريمة وتوت",
+      "source_url": "https://www.google.com/maps/search/?api=1&query=Sucre%20de%20Nada%20-%20%D8%B3%D9%83%D8%B1%20%D8%A7%D9%84%D9%86%D8%AF%D9%89&query_place_id=ChIJe0cJcQvQwxURhGSf74k_H-0",
+      "credit": "من خرائط Google"
+    },
+    "menu-pies": {
+      "file": "hero-dish.jpg",
+      "alt": "صورة كيكة بيضاء الكساء تحت غطاء زجاجي",
       "source_url": "https://www.google.com/maps/search/?api=1&query=Sucre%20de%20Nada%20-%20%D8%B3%D9%83%D8%B1%20%D8%A7%D9%84%D9%86%D8%AF%D9%89&query_place_id=ChIJe0cJcQvQwxURhGSf74k_H-0",
       "credit": "من خرائط Google"
     }

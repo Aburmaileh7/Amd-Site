@@ -29,7 +29,7 @@
   "hero": {
     "headline": "Y97: قهوة مختصة في حي الصحافة",
     "intro": "مقهى مختص صغير في حي الصحافة بالرياض. يذكر زواره الفلات وايت والكورتادو والآيس دريب، وبطّات صفراء تزيّن البار.",
-    "image": "espresso-brownie"
+    "image": "iced-drink"
   },
   "sections": [
     "marquee",
@@ -46,13 +46,13 @@
       {
         "label": "القهوة",
         "title": "فلات وايت وكورتادو",
-        "text": "أعطى زائر الفلات وايت عشرة من عشرة. وقال آخر إنه شرب كورتادو رائعًا."
+        "text": "أعطى زائر الفلات وايت عشرة من عشرة. وقال آخر إنه شرب كورتادو رائعًا.",
+        "image": "espresso-brownie"
       },
       {
         "label": "البارد",
         "title": "آيس دريب وآيس ماتشا",
-        "text": "نصح زائر بتجربة الآيس دريب والآيس ماتشا معًا، وذكر زائر آخر الآيس ماتشا والكافيه لاتيه ضمن ما جرّبه.",
-        "image": "iced-drink"
+        "text": "نصح زائر بتجربة الآيس دريب والآيس ماتشا معًا، وذكر زائر آخر الآيس ماتشا والكافيه لاتيه ضمن ما جرّبه."
       },
       {
         "label": "البطّات",
@@ -169,16 +169,40 @@
   ],
   "reviews": [
     {
+      "author": "Htoo M.",
+      "stars": 5,
+      "text": "The iced drip and iced matcha are absolutely worth trying! I’d bet on both! 🤎 And the cutest part? Their adorable duck theme! 🐥",
+      "source_ref": "Ci9DQUlRQUNvZENodHljRjlvT2xKT1VWWkVkRmhsWkhsS1NXcDNjRVp2VERRNWEyYxAB"
+    },
+    {
       "author": "Hany B.",
       "stars": 5,
       "text": "One of best specialty coffee in Riyadh! I have had an AMAZING Cortado.",
       "source_ref": "Ci9DQUlRQUNvZENodHljRjlvT2tsb2VtTm1hM0JwTmkxb1UxbFFVR1owWVdGUVpYYxAB"
     },
     {
-      "author": "Htoo M.",
+      "author": "Une D.",
       "stars": 5,
-      "text": "The iced drip and iced matcha are absolutely worth trying! I’d bet on both! 🤎 And the cutest part? Their adorable duck theme! 🐥",
-      "source_ref": "Ci9DQUlRQUNvZENodHljRjlvT2xKT1VWWkVkRmhsWkhsS1NXcDNjRVp2VERRNWEyYxAB"
+      "text": "One of my favorite cafés in Riyadh!!! Love the ducks 🐥 I tried their iced matcha and café latte 💯",
+      "source_ref": "ChZDSUhNMG9nS0VJQ0FnSUNMdWEzY1JnEAE"
+    },
+    {
+      "author": "Fahad",
+      "stars": 5,
+      "text": "The quiet place in the quiet district. Absolutely, one of the best options for coffee lovers. \"V60 Ethiopian\" is a must. Sure it’s worthing.",
+      "source_ref": "ChZDSUhNMG9nS0VJQ0FnTURRdGNlVlZ3EAE"
+    },
+    {
+      "author": "Ferlyn B.",
+      "stars": 5,
+      "text": "The place is amazing its not that big but full of positive vibes. I’ve been in different coffee shop but this is the perfect ☝️ The best flat white 10/10. And also the staff are amazing full of positive vibes and benevolence highly recommended this place they deserve 5⭐️.",
+      "source_ref": "ChZDSUhNMG9nS0VJQ0FnSUNGaGZtOFJBEAE"
+    },
+    {
+      "author": "Abdulmajeed A.",
+      "stars": 5,
+      "text": "Cosy and small coffee shop with simple yet elegant design. Their coffee is well made and delicious. Good place to grab a coffee especially in the morning.",
+      "source_ref": "ChZDSUhNMG9nS0VJQ0FnSUQyMnR6VkF3EAE"
     }
   ],
   "amenities": {

@@ -225,3 +225,36 @@ html[data-site="triple-one-car-care"]{
 [data-site="triple-one-car-care"] .mentions li::before,[data-site="triple-one-car-care"] .mentions li::after{content:none!important;display:none!important}
 [data-site="triple-one-car-care"] .mentions li{unicode-bidi:isolate}
 @media (max-width:899px){[data-site="triple-one-car-care"] .hero{padding-block-start:72px}}
+
+/* ---- fix-r2: rebuilt reviews + proof, hours bidi ---- */
+/* hours: each time range is its own rtl island so "10 ص – 10 م" reads right-to-left */
+html[data-site="triple-one-car-care"] .visit .hours dd,
+html[data-site="triple-one-car-care"] .visit .hours dd *{direction:rtl!important;unicode-bidi:isolate!important;display:inline-block;text-align:end;white-space:nowrap}
+html[data-site="triple-one-car-care"] .visit .hours dt{direction:rtl!important;unicode-bidi:isolate!important}
+/* proof: two numbers on one row, no tall gaps */
+[data-site="triple-one-car-care"] .proof{padding-block:clamp(28px,4vw,48px)}
+[data-site="triple-one-car-care"] .proof .stats{display:flex!important;flex-direction:row!important;flex-wrap:nowrap;justify-content:center;align-items:stretch;gap:0;margin:0 0 20px;min-block-size:0}
+[data-site="triple-one-car-care"] .proof .stat{flex:1 1 0;min-inline-size:0;padding:18px 12px;margin:0;min-block-size:0;text-align:center;display:block}
+[data-site="triple-one-car-care"] .proof .stat+.stat{border-inline-start:1px solid var(--line)}
+[data-site="triple-one-car-care"] .proof .stat__num{font-size:clamp(44px,9vw,76px);line-height:1;margin:0 0 8px}
+[data-site="triple-one-car-care"] .proof .stat .muted{font-size:14px;line-height:1.5;margin:0}
+/* reviews: heading tight, rail with computed card width + peek + snap */
+[data-site="triple-one-car-care"] .rev{padding-block:clamp(28px,4vw,48px)!important;scroll-margin-top:84px}
+[data-site="triple-one-car-care"] .rev__head{margin:0 0 14px;padding:0}
+[data-site="triple-one-car-care"] .rev__head .eyebrow{margin:0 0 4px}
+[data-site="triple-one-car-care"] .rev__title{margin:0;font-size:clamp(26px,5vw,40px)}
+[data-site="triple-one-car-care"] .rev__rail{display:flex!important;flex-direction:row;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+  padding:6px 16px 14px;scroll-padding-inline:16px;scrollbar-width:thin;align-items:stretch;transform:none!important}
+[data-site="triple-one-car-care"] .rev__rail .card{flex:0 0 85%;max-inline-size:440px;scroll-snap-align:start;align-self:stretch;position:relative;padding:44px 20px 18px;margin:0;display:flex;flex-direction:column;gap:12px;transform:none!important}
+@media (min-width:900px){
+  [data-site="triple-one-car-care"] .rev__rail{padding-inline:max(24px,calc((100vw - var(--maxw,1200px))/2));scroll-padding-inline:24px}
+  [data-site="triple-one-car-care"] .rev__rail .card{flex-basis:380px}
+}
+/* English review tag */
+[data-site="triple-one-car-care"] .rev__rail .card::before{content:"EN · مراجعة بالإنجليزية";position:absolute;inset-block-start:14px;inset-inline-end:16px;
+  font:600 13px/1.3 var(--font-ui,sans-serif);color:#C3C9D2;background:var(--surface-2);padding:3px 10px;border-radius:999px;unicode-bidi:isolate;direction:rtl}
+[data-site="triple-one-car-care"] .rev__rail .card__stars{margin:0}
+[data-site="triple-one-car-care"] .rev__rail .card blockquote{margin:0;font-size:16px;line-height:1.7;direction:ltr!important;text-align:left!important}
+[data-site="triple-one-car-care"] .rev__rail .card figcaption{margin-block-start:auto;font-size:14px;color:var(--muted);direction:ltr;text-align:left}
+/* gaps between neighbouring sections */
+[data-site="triple-one-car-care"] .story{padding-block-end:8px}
