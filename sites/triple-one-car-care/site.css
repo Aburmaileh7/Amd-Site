@@ -164,3 +164,64 @@ html[data-site="triple-one-car-care"]{
 [data-site="triple-one-car-care"] .visit{padding-block-start:88px}
 [data-site="triple-one-car-care"] .visit::before,[data-site="triple-one-car-care"] .visit::after,[data-site="triple-one-car-care"] .visit__inner::before{display:none}
 }
+
+/* ---- fixes r4 ---- */
+/* services: larger type, two dense columns filling the section */
+[data-site="triple-one-car-care"] .menu .item__name{font-size:clamp(20px,2.2vw,26px);line-height:1.45;font-weight:700}
+[data-site="triple-one-car-care"] .menu .item__desc{font-size:16px;line-height:1.7;color:#BCC3CD}
+[data-site="triple-one-car-care"] .menu .item{padding-block:18px;border-block-end:1px solid var(--line)}
+[data-site="triple-one-car-care"] .menu .panel-m{padding:clamp(18px,3vw,36px)}
+[data-site="triple-one-car-care"] .menu .panel-m__name{font-size:clamp(24px,3vw,34px)}
+[data-site="triple-one-car-care"] .menu .panel-m__tag{font-size:15px}
+/* english reviews: left-to-right, isolated */
+[data-site="triple-one-car-care"] .rev__rail .card :is(p,blockquote,.card__text){direction:ltr;text-align:left;unicode-bidi:isolate;font-size:16px;line-height:1.7}
+[data-site="triple-one-car-care"] .rev__rail .card :is(.card__author,cite,footer){direction:ltr;text-align:left;unicode-bidi:isolate}
+[data-site="triple-one-car-care"] .amen__item :is(h3,p),[data-site="triple-one-car-care"] .amen__list :is(h3,p){unicode-bidi:isolate}
+/* header controls: 44px targets */
+[data-site="triple-one-car-care"] :is(.site-header .nav-btn,.header-call){min-block-size:44px;min-inline-size:44px;display:inline-flex;align-items:center;justify-content:center;padding-inline:14px}
+/* contact: stronger dark layer over the photo */
+[data-site="triple-one-car-care"] .visit__shade{background:linear-gradient(rgba(10,12,15,.9),rgba(10,12,15,.94))!important}
+[data-site="triple-one-car-care"] :is(.hero__title,.brand){unicode-bidi:isolate}
+
+/* ---- fixes r5 (fix-r1) ---- */
+[data-site="triple-one-car-care"] .hero__content,[data-site="triple-one-car-care"] .hero .wrap{padding-block-start:0}
+[data-site="triple-one-car-care"] .hero{padding-block:clamp(16px,3vw,40px)}
+[data-site="triple-one-car-care"] .hero__intro{font-size:clamp(17px,1.5vw,20px);line-height:1.8;color:#D5DBE3}
+[data-site="triple-one-car-care"] .hero__actions .btn{min-block-size:52px;font-size:17px;padding-inline:24px}
+[data-site="triple-one-car-care"] .hero__rating{font-size:16px}
+@media (max-width:899px){
+  [data-site="triple-one-car-care"] .hero--split .hero__grid{gap:18px}
+  [data-site="triple-one-car-care"] .hero{padding-block-start:8px}
+}
+@media (min-width:900px){
+  [data-site="triple-one-car-care"] .hero--split .hero__grid{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)!important}
+  [data-site="triple-one-car-care"] .hero__side .photo{aspect-ratio:auto;min-block-size:620px}
+  [data-site="triple-one-car-care"] .hero__side .photo img{block-size:100%;object-fit:cover}
+}
+/* visit: lighter layer, text on its own soft panel for contrast */
+[data-site="triple-one-car-care"] .visit__shade{background:linear-gradient(rgba(10,12,15,.55),rgba(10,12,15,.72))!important}
+[data-site="triple-one-car-care"] .visit__cols{background:rgba(12,14,17,.72);padding:22px 24px;border-radius:var(--radius);text-align:start}
+[data-site="triple-one-car-care"] .visit :is(.hours,.contact,.hours *,.contact *){color:#F3F6F9}
+[data-site="triple-one-car-care"] .visit :is(h3,h4,.eyebrow,dt,.label,.hours__title,.contact__label,small){color:#E1E6ED;font-size:15px}
+[data-site="triple-one-car-care"] .visit .contact{display:flex;flex-direction:column;align-items:flex-start;text-align:start}
+[data-site="triple-one-car-care"] .visit .phone{display:block;text-align:right;align-self:flex-start;unicode-bidi:isolate;direction:ltr}
+[data-site="triple-one-car-care"] .visit .photo__badge{font-size:11px;background:rgba(10,12,15,.5);padding:3px 8px}
+[data-site="triple-one-car-care"] .photo__badge{font-size:11px;background:rgba(10,12,15,.5);padding:3px 8px}
+/* google word isolated */
+[data-site="triple-one-car-care"] :is(.menu__sample,.menu__foot,.mentions,.mentions *,.card__author,.hours *){unicode-bidi:plaintext}
+/* keyword list: gap, no separator dots */
+[data-site="triple-one-car-care"] .mentions{display:flex;flex-wrap:wrap;gap:12px 28px}
+[data-site="triple-one-car-care"] .mentions :is(i,b,em,.dot,.sep,.mentions__dot,[aria-hidden=true]){display:none}
+[data-site="triple-one-car-care"] .mentions>*::before,[data-site="triple-one-car-care"] .mentions>*::after{content:none!important}
+/* tighter reviews/proof gaps */
+[data-site="triple-one-car-care"] .rev{padding-block:clamp(40px,5vw,64px)}
+[data-site="triple-one-car-care"] .rev__head{margin-block-end:16px}
+[data-site="triple-one-car-care"] .story{padding-block-end:24px}
+[data-site="triple-one-car-care"] .story__head{margin-block-end:12px}
+[data-site="triple-one-car-care"] .rev__rail .card{padding-block:20px}
+[data-site="triple-one-car-care"] .tabs :is(button,[role=tab],a){min-block-size:48px}
+[data-site="triple-one-car-care"] .visit__bg img{object-position:50% 22%}
+[data-site="triple-one-car-care"] .mentions ul{display:flex;flex-wrap:wrap;gap:12px 32px;list-style:none;padding:0}
+[data-site="triple-one-car-care"] .mentions li::before,[data-site="triple-one-car-care"] .mentions li::after{content:none!important;display:none!important}
+[data-site="triple-one-car-care"] .mentions li{unicode-bidi:isolate}
+@media (max-width:899px){[data-site="triple-one-car-care"] .hero{padding-block-start:72px}}

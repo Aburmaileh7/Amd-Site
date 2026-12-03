@@ -1,11 +1,11 @@
 {
   "place_id": "ChIJW9k-zbbRwxUR2YvWvaTM6Bg",
-  "batch_id": "amd-gulf-20261127",
+  "batch_id": "amd-gulf-20261128",
   "slug": "turkey-barber-shop-jeddah",
   "theme": "beauty_soft",
   "approved": false,
   "agency": "Amd web",
-  "data_source": "Google Maps listing (Apify place data) + photos and printed service board from the Maps listing",
+  "data_source": "صفحة الصالون على خرائط Google",
   "layout": {
     "hero": "split",
     "story": "stack"
@@ -50,7 +50,7 @@
     "visit"
   ],
   "story": {
-    "title": "ما يقوله زبائن الصالون",
+    "title": "ما يكرّره الزبائن عن الصالون",
     "items": [
       {
         "label": "منذ سنتين",
@@ -68,7 +68,7 @@
         "label": "الجلسة",
         "title": "جو هادئ",
         "text": "يصف أحد الزبائن الحلاقة بأنها هادئة ولطيفة.",
-        "image": "calm"
+        "image": "chairs"
       },
       {
         "label": "السعر",
@@ -99,7 +99,6 @@
         "id": "cut",
         "title": "الحلاقة",
         "tagline": "",
-        "image": "cutting",
         "items": [
           {
             "name": "حلاقة شعر",
@@ -119,7 +118,6 @@
         "id": "scalp",
         "title": "العناية بالرأس",
         "tagline": "",
-        "image": "shelf",
         "items": [
           {
             "name": "حمام زيت على الراس",
@@ -135,7 +133,6 @@
         "id": "face",
         "title": "العناية بالوجه",
         "tagline": "",
-        "image": "chairs",
         "items": [
           {
             "name": "تقشير الوجه"
@@ -161,37 +158,37 @@
     {
       "author": "Faheem A.",
       "stars": 5,
-      "text": "Very nice place, i am coming here from last 2 years and did not go to other place. Highly recommended",
+      "text": "مكان لطيف جدًا، آتي إليه منذ سنتين ولم أذهب إلى مكان آخر. أنصح به بشدة.",
       "source_ref": "Ci9DQUlRQUNvZENodHljRjlvT2kxTVZYZERVMnhGVEdWWExVMHRjRzgyYzBSNlMzYxAB"
     },
     {
       "author": "Hossam H.",
       "stars": 5,
-      "text": "Best barbershop in Jeddah, very professional and welcoming. You must try!",
+      "text": "أفضل صالون حلاقة في جدة، محترفون ومرحّبون. لا بد أن تجرّبوه!",
       "source_ref": "ChdDSUhNMG9nS0VJQ0FnSURUc1pMRjFBRRAB"
     },
     {
       "author": "King R.",
       "stars": 5,
-      "text": "I recommend this place if you want a good hair cut with reasonable price",
+      "text": "أنصح بهذا المكان لمن يريد حلاقة شعر جيدة بسعر معقول.",
       "source_ref": "ChZDSUhNMG9nS0VJQ0FnSUNoX191QllnEAE"
     },
     {
       "author": "Anas B.",
       "stars": 5,
-      "text": "Excellent salon, friendly and professional staff, I recommend it",
+      "text": "صالون ممتاز، والفريق ودود ومحترف. أنصح به.",
       "source_ref": "ChZDSUhNMG9nS0VJQ0FnSUNoczQ3eE13EAE"
     },
     {
       "author": "sin N.",
       "stars": 5,
-      "text": "Very calm and nice haircut good people ….",
+      "text": "مكان هادئ جدًا، وحلاقة لطيفة، وناس طيبون.",
       "source_ref": "ChdDSUhNMG9nS0VJQ0FnSURoM3Zmc2hnRRAB"
     },
     {
       "author": "yuki90",
       "stars": 5,
-      "text": "Truly the best barber in the neighborhood",
+      "text": "فعلًا أفضل حلاق في الحي.",
       "source_ref": "ChdDSUhNMG9nS0VJQ0FnSUNMMUtMUXBRRRAB"
     }
   ],

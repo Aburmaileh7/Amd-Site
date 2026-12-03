@@ -226,3 +226,144 @@ html[data-site="sucre-de-nada"] .item__price { font-size: max(15px, 1rem); }
   html[data-site="sucre-de-nada"] .story,
   html[data-site="sucre-de-nada"] .proof { padding-block: 24px; }
 }
+
+/* ---- Fix r1 (designer) ---- */
+/* Connected Arabic headings: system Arabic sans, no tracking, no negative spacing */
+html[data-site="sucre-de-nada"] .rev__title,
+html[data-site="sucre-de-nada"] .visit__title,
+html[data-site="sucre-de-nada"] .story__title,
+html[data-site="sucre-de-nada"] .menu__title {
+  font-family: "Noto Sans Arabic", "Noto Kufi Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  font-weight: 700; letter-spacing: 0; word-spacing: normal; line-height: 1.4; text-wrap: balance;
+}
+html[data-site="sucre-de-nada"] .rev__title *,
+html[data-site="sucre-de-nada"] .story__title * { letter-spacing: 0; word-spacing: normal; }
+
+/* Hero on phones: photo first, little gap under the header, 44px targets */
+@media (max-width: 760px) {
+  html[data-site="sucre-de-nada"] .hero--split { padding-top: 12px; }
+  html[data-site="sucre-de-nada"] .hero--split .hero__media,
+  html[data-site="sucre-de-nada"] .hero--split .hero__side { order: -1; margin-top: 0; }
+  html[data-site="sucre-de-nada"] .hero--split .hero__media { max-height: 42vh; overflow: hidden; }
+  html[data-site="sucre-de-nada"] .hero--split .hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+  html[data-site="sucre-de-nada"] .hero__content { padding-top: 12px; }
+}
+html[data-site="sucre-de-nada"] .preview-bar a,
+html[data-site="sucre-de-nada"] .preview-bar button,
+html[data-site="sucre-de-nada"] .site-header .header-call,
+html[data-site="sucre-de-nada"] .site-header .nav-btn { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+
+/* Visit: lighter shade (photo readable), text still ≥ 4.5:1 via a local plate */
+html[data-site="sucre-de-nada"] .visit__shade { background: linear-gradient(180deg, rgba(25, 19, 10, .5), rgba(25, 19, 10, .62)); }
+html[data-site="sucre-de-nada"] .visit__cols { background: rgba(25, 19, 10, .72); padding: clamp(14px, 2.5vw, 24px); border-radius: 6px; }
+html[data-site="sucre-de-nada"] .visit__title { text-shadow: 0 1px 8px rgba(0, 0, 0, .55); }
+html[data-site="sucre-de-nada"] .card__stars,
+html[data-site="sucre-de-nada"] .mentions,
+html[data-site="sucre-de-nada"] .mentions li,
+html[data-site="sucre-de-nada"] .mentions a,
+html[data-site="sucre-de-nada"] .mentions span { font-size: max(16px, 1rem); }
+
+/* Menu: 44px tabs, Latin names isolated per line, caption badge inside the image */
+html[data-site="sucre-de-nada"] .tabs > *,
+html[data-site="sucre-de-nada"] .tabs button,
+html[data-site="sucre-de-nada"] .tabs a { min-height: 44px; display: inline-flex; align-items: center; }
+html[data-site="sucre-de-nada"] .item__name,
+html[data-site="sucre-de-nada"] .panel-m__name,
+html[data-site="sucre-de-nada"] .panel-m__tag,
+html[data-site="sucre-de-nada"] .panel-m__plain { unicode-bidi: plaintext; text-align: start; }
+html[data-site="sucre-de-nada"] .panel-m__visual { position: relative; max-width: 100%; overflow: hidden; }
+html[data-site="sucre-de-nada"] .panel-m__visual .photo__badge,
+html[data-site="sucre-de-nada"] .panel-m__caption { max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
+html[data-site="sucre-de-nada"] .panel-m__visual .photo__badge { inset-inline-start: .5rem; inset-inline-end: auto; max-width: calc(100% - 1rem); }
+
+/* ---- Fix r1 (designer, round 2) ---- */
+/* Tabs: the script-sized yellow ink block is dropped; the active tab carries a yellow underline instead */
+html[data-site="sucre-de-nada"] .tabs__ink { display: none; }
+html[data-site="sucre-de-nada"] .tabs { overflow-x: auto; gap: .25rem; border-bottom: 1px solid var(--line); }
+html[data-site="sucre-de-nada"] .tabs > button { font-size: 1rem; padding-inline: 1rem; border-bottom: 4px solid transparent; color: var(--ink); background: none; }
+html[data-site="sucre-de-nada"] .tabs > button[aria-selected="true"] { border-bottom-color: var(--sn-bag); font-weight: 700; }
+
+/* Titles: Arabic sans everywhere (marquee, amenities, story, menu), room for ascenders and dots */
+html[data-site="sucre-de-nada"] .marquee__row,
+html[data-site="sucre-de-nada"] .amen__title,
+html[data-site="sucre-de-nada"] .panel__text h3,
+html[data-site="sucre-de-nada"] .panel__title,
+html[data-site="sucre-de-nada"] .hero__headline,
+html[data-site="sucre-de-nada"] .hero__intro {
+  font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif; letter-spacing: 0; word-spacing: normal;
+}
+html[data-site="sucre-de-nada"] .marquee__row { font-size: clamp(1.25rem, 2.4vw, 1.75rem); font-weight: 700; }
+html[data-site="sucre-de-nada"] .amen__title { font-size: clamp(1.7rem, 3.4vw, 2.4rem); font-weight: 700; line-height: 1.45; }
+html[data-site="sucre-de-nada"] .menu__head,
+html[data-site="sucre-de-nada"] .menu__title,
+html[data-site="sucre-de-nada"] .story__head,
+html[data-site="sucre-de-nada"] .story__title,
+html[data-site="sucre-de-nada"] .rev__head,
+html[data-site="sucre-de-nada"] .rev__title { overflow: visible; line-height: 1.5; padding-block: .1em; }
+html[data-site="sucre-de-nada"] .menu__title { margin-top: 0; }
+html[data-site="sucre-de-nada"] .menu__sample { font-size: 1rem; }
+
+/* Anchors land below the sticky header */
+html[data-site="sucre-de-nada"] section,
+html[data-site="sucre-de-nada"] [id] { scroll-margin-top: 88px; }
+
+/* Body copy 16px+ */
+html[data-site="sucre-de-nada"] body, html[data-site="sucre-de-nada"] p,
+html[data-site="sucre-de-nada"] .item__desc, html[data-site="sucre-de-nada"] .panel__text p,
+html[data-site="sucre-de-nada"] .amen__list p, html[data-site="sucre-de-nada"] .hours,
+html[data-site="sucre-de-nada"] .menu__foot { font-size: max(16px, 1rem); }
+html[data-site="sucre-de-nada"] .hero__intro { font-size: 1.1rem; }
+html[data-site="sucre-de-nada"] .item__desc, html[data-site="sucre-de-nada"] .item__badge,
+html[data-site="sucre-de-nada"] .tabs__count, html[data-site="sucre-de-nada"] .photo__badge { font-size: max(14px, .9rem); }
+
+/* Nav: solid, darker links; 44px targets */
+html[data-site="sucre-de-nada"] .site-header { background: rgba(252, 248, 240, .97); }
+html[data-site="sucre-de-nada"] .site-header a, html[data-site="sucre-de-nada"] .site-header .nav-btn,
+html[data-site="sucre-de-nada"] .site-header .header-call { color: #2D2418; opacity: 1; font-size: 1rem; font-weight: 600; min-height: 44px; }
+
+/* Price badges: bigger, darker ink on powder blue */
+html[data-site="sucre-de-nada"] .item__price {
+  background: #C3D8EC; color: #14283D; font-size: max(17px, 1.1rem); font-weight: 700; padding: .25em .75em .3em;
+  border: 1px solid #5B7DA3; white-space: nowrap; flex-shrink: 0;
+}
+
+/* Menu panel: prices column beside a side photo (desktop), photo between items (mobile); photo never covers rows */
+html[data-site="sucre-de-nada"] .panel-m { position: static; }
+html[data-site="sucre-de-nada"] .panel-m__visual { position: relative; float: none; margin: 0; width: auto; transform: none; inset: auto; }
+html[data-site="sucre-de-nada"] .panel-m__visual img { display: block; width: 100%; height: auto; max-height: 360px; object-fit: cover; }
+@media (min-width: 900px) {
+  html[data-site="sucre-de-nada"] .panel-m[data-active="true"] {
+    display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 2rem; align-items: start;
+  }
+  html[data-site="sucre-de-nada"] .panel-m__visual { grid-column: 2; grid-row: 1; position: sticky; top: 96px; }
+  html[data-site="sucre-de-nada"] .panel-m .items { grid-column: 1; grid-row: 1; }
+}
+@media (max-width: 899px) {
+  html[data-site="sucre-de-nada"] .panel-m__visual { margin-bottom: 1rem; }
+  html[data-site="sucre-de-nada"] .panel-m__visual img { max-height: 240px; }
+}
+html[data-site="sucre-de-nada"] .item { overflow: visible; }
+html[data-site="sucre-de-nada"] .item__row { align-items: center; gap: .75rem; }
+
+/* Hero: crop to the cake, badge off the text */
+html[data-site="sucre-de-nada"] .hero__media img { object-position: 50% 55%; }
+html[data-site="sucre-de-nada"] .hero__media .photo__badge { inset-block-end: .75rem; inset-inline-end: .75rem; inset-inline-start: auto; }
+@media (max-width: 760px) { html[data-site="sucre-de-nada"] .hero--split .hero__media img { object-position: 50% 50%; } }
+
+/* Visit: label never under another element */
+html[data-site="sucre-de-nada"] .visit__bg .photo__badge { display: none; }
+
+/* Kufi leftovers: marquee spans and mentions list use the readable Arabic sans */
+html[data-site="sucre-de-nada"] .marquee,
+html[data-site="sucre-de-nada"] .marquee *,
+html[data-site="sucre-de-nada"] .mentions,
+html[data-site="sucre-de-nada"] .mentions *,
+html[data-site="sucre-de-nada"] .menu__title,
+html[data-site="sucre-de-nada"] .stat__num {
+  font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif; letter-spacing: 0;
+}
+html[data-site="sucre-de-nada"] .marquee__dot { width: 10px; height: 10px; flex: none; }
+html[data-site="sucre-de-nada"] .mentions li, html[data-site="sucre-de-nada"] .mentions span { font-size: 1.05rem; font-weight: 600; }
+html[data-site="sucre-de-nada"] .menu__title { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.5; }
+html[data-site="sucre-de-nada"] .panel-m__visual { height: auto; min-height: 0; aspect-ratio: auto; display: block; }
+html[data-site="sucre-de-nada"] .panel-m__visual .photo, html[data-site="sucre-de-nada"] .panel-m__visual picture { position: static; height: auto; aspect-ratio: auto; display: block; }

@@ -1,6 +1,6 @@
 {
   "place_id": "ChIJe0cJcQvQwxURhGSf74k_H-0",
-  "batch_id": "amd-gulf-20261127",
+  "batch_id": "amd-gulf-20261203",
   "slug": "sucre-de-nada",
   "theme": "bakery_cream",
   "approved": false,
@@ -319,8 +319,8 @@
       "credit": "من خرائط Google"
     },
     "story-place": {
-      "file": "interior-logo.jpg",
-      "alt": "صورة داخل المحل مع جدار الشعار والثريات",
+      "file": "interior-counter.jpg",
+      "alt": "صورة واجهة عرض زجاجية فيها حلويات وباقة زنبق على الطاولة",
       "source_url": "https://www.google.com/maps/search/?api=1&query=Sucre%20de%20Nada%20-%20%D8%B3%D9%83%D8%B1%20%D8%A7%D9%84%D9%86%D8%AF%D9%89&query_place_id=ChIJe0cJcQvQwxURhGSf74k_H-0",
       "credit": "من خرائط Google"
     },

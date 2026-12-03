@@ -28,7 +28,7 @@ html[data-site="y97-specialty-coffee"] h2,
 html[data-site="y97-specialty-coffee"] h3,
 html[data-site="y97-specialty-coffee"] .hero__headline{letter-spacing:normal}
 html[data-site="y97-specialty-coffee"] .hero__title[lang="en"]{
-  letter-spacing:-.04em;font-weight:500;line-height:.9;color:var(--night)
+  letter-spacing:-.04em;font-weight:500;line-height:.9;color:#fff!important;text-shadow:0 2px 18px rgba(0,0,0,.45)
 }
 html[data-site="y97-specialty-coffee"] .hero__headline{
   font-weight:500;line-height:1.3;color:var(--ink)
@@ -258,13 +258,8 @@ html[data-site="y97-specialty-coffee"] .panel-m__plain{min-height:120px;font-siz
 html[data-site="y97-specialty-coffee"] .story .panel{overflow:visible}
 html[data-site="y97-specialty-coffee"] .story .panel h3{font-size:clamp(22px,2.4vw,30px)}
 
-/* visit: darker veil, light ink */
-html[data-site="y97-specialty-coffee"] .visit__shade{
-  background:linear-gradient(180deg,rgba(27,23,20,.94),rgba(27,23,20,.9) 55%,rgba(27,23,20,.94))!important
-}
 html[data-site="y97-specialty-coffee"] .visit .hours,
 html[data-site="y97-specialty-coffee"] .visit .hours *{color:#fff}
-html[data-site="y97-specialty-coffee"] .visit .label{color:#F6EBDD}
 
 /* ===== round-3: full-bleed hero, no repeated blocks ===== */
 html[data-site="y97-specialty-coffee"] .hero{
@@ -276,7 +271,7 @@ html[data-site="y97-specialty-coffee"] .hero__media img,
 html[data-site="y97-specialty-coffee"] .hero__media .photo{width:100%;height:100%;object-fit:cover;border-radius:0;outline:0}
 html[data-site="y97-specialty-coffee"] .hero__shade{
   position:absolute;inset:0;z-index:-1;opacity:1!important;
-  background:linear-gradient(180deg,rgba(27,23,20,.78),rgba(27,23,20,.62) 50%,rgba(27,23,20,.86))!important
+  background:linear-gradient(180deg,rgba(27,23,20,.5),rgba(27,23,20,.3) 45%,rgba(27,23,20,.72))!important
 }
 html[data-site="y97-specialty-coffee"] .hero::after{
   content:"";position:absolute;inset-inline:0;bottom:0;height:var(--band-size);background:var(--band);z-index:1
@@ -284,7 +279,7 @@ html[data-site="y97-specialty-coffee"] .hero::after{
 html[data-site="y97-specialty-coffee"] .hero__content{position:relative;max-width:min(760px,100%);padding-inline:var(--gutter);margin-inline:auto 0}
 html[data-site="y97-specialty-coffee"] .hero__headline,
 html[data-site="y97-specialty-coffee"] .hero__title{color:#fff;font-size:clamp(56px,11vw,140px);line-height:1;letter-spacing:-.03em;overflow:visible}
-html[data-site="y97-specialty-coffee"] .hero__intro{color:#fff;font-size:max(18px,1.1em);max-width:34ch;line-height:1.7}
+html[data-site="y97-specialty-coffee"] .hero__intro{color:#fff;font-size:max(18px,1.1em);max-width:34ch;line-height:1.7;text-shadow:0 1px 12px rgba(0,0,0,.55)}
 html[data-site="y97-specialty-coffee"] .hero .eyebrow{color:var(--wool)}
 html[data-site="y97-specialty-coffee"] .hero__rating,
 html[data-site="y97-specialty-coffee"] .hero__rating *{color:#fff}
@@ -329,3 +324,64 @@ html[data-site="y97-specialty-coffee"] .visit__cta .btn--glow{background:var(--k
   html[data-site="y97-specialty-coffee"] .hero{min-height:88vh;padding-block-start:110px}
   html[data-site="y97-specialty-coffee"] .hero__content{margin-inline:0}
 }
+
+/* ===== fix-r1 ===== */
+/* header: solid dark bar, light links (readable over the hero too) */
+html[data-site="y97-specialty-coffee"] .site-header{background:var(--night)!important;border-bottom:0}
+html[data-site="y97-specialty-coffee"] .site-header,
+html[data-site="y97-specialty-coffee"] .site-header a,
+html[data-site="y97-specialty-coffee"] .site-header .nav-btn,
+html[data-site="y97-specialty-coffee"] .site-header .brand{color:#fff!important;opacity:1;font-size:max(16px,1em)}
+html[data-site="y97-specialty-coffee"] .site-header .header-call{border-color:rgba(255,255,255,.7)}
+
+/* hero: the h1 already says Y97; the duplicate line goes. Bigger copy + buttons */
+html[data-site="y97-specialty-coffee"] .hero__headline{display:none}
+html[data-site="y97-specialty-coffee"] .hero__intro{font-size:max(20px,1.2em);max-width:40ch}
+html[data-site="y97-specialty-coffee"] .hero .eyebrow{font-size:max(16px,1em);color:#fff}
+html[data-site="y97-specialty-coffee"] .hero .btn{font-size:18px;min-height:54px;padding-inline:26px}
+html[data-site="y97-specialty-coffee"] .hero__rating{font-size:max(17px,1em)}
+@media (max-width:899px){
+  html[data-site="y97-specialty-coffee"] .hero .btn{width:100%;justify-content:center}
+}
+
+/* story: the big hour reads at >= 3:1 */
+html[data-site="y97-specialty-coffee"] .panel__clock,
+html[data-site="y97-specialty-coffee"] .panel__clock *{color:#8F1D27!important;opacity:1!important}
+
+/* menu: note stands out; tabs fit on phones; no per-row badges (same on every row) */
+html[data-site="y97-specialty-coffee"] .menu__sample{
+  font-size:16px;line-height:1.8;color:var(--ink);background:var(--wool);border:2px solid var(--kilim);padding:14px 18px
+}
+html[data-site="y97-specialty-coffee"] .tabs{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+html[data-site="y97-specialty-coffee"] .tabs>*{flex:0 0 auto;white-space:nowrap}
+@media (max-width:640px){
+  html[data-site="y97-specialty-coffee"] .tabs{gap:4px}
+  html[data-site="y97-specialty-coffee"] .tabs>*{font-size:15px;padding-inline:9px}
+  html[data-site="y97-specialty-coffee"] .tabs{padding-inline-end:24px}
+}
+html[data-site="y97-specialty-coffee"] .item__badge{display:none}
+
+/* mentioned items: compact chips instead of giant lines */
+html[data-site="y97-specialty-coffee"] .mentions ul{display:flex;flex-wrap:wrap;gap:8px 10px;padding:0;list-style:none}
+html[data-site="y97-specialty-coffee"] .mentions li{
+  font-size:16px!important;line-height:1.4!important;padding:10px 16px;min-height:44px;display:inline-flex;width:auto;flex:0 0 auto;align-items:center;
+  border:2px solid var(--night);background:var(--bg)
+}
+
+/* reviews: each card follows its own text direction, no dead space below */
+html[data-site="y97-specialty-coffee"] .card{direction:rtl;text-align:start}
+html[data-site="y97-specialty-coffee"] .card blockquote,
+html[data-site="y97-specialty-coffee"] .card p{direction:ltr;unicode-bidi:plaintext;text-align:start}
+html[data-site="y97-specialty-coffee"] .card::before{inset-inline-start:24px;left:auto;width:84px;height:12px}
+html[data-site="y97-specialty-coffee"] .rev{padding-block-end:clamp(40px,5vw,64px)}
+html[data-site="y97-specialty-coffee"] .rev__rail{min-height:0;height:auto;margin-bottom:0}
+
+/* visit: photo shows through, label lifts */
+html[data-site="y97-specialty-coffee"] .visit__bg{filter:saturate(1) brightness(.95)}
+html[data-site="y97-specialty-coffee"] .visit__shade{
+  background:linear-gradient(180deg,rgba(27,23,20,.55),rgba(27,23,20,.68) 55%,rgba(27,23,20,.8))!important
+}
+html[data-site="y97-specialty-coffee"] .visit__inner{text-shadow:0 1px 10px rgba(0,0,0,.6)}
+html[data-site="y97-specialty-coffee"] .visit .eyebrow{color:var(--duck);font-size:max(16px,1em);font-weight:600}
+html[data-site="y97-specialty-coffee"] .visit__bg .photo__badge{display:none}
+html[data-site="y97-specialty-coffee"] .visit__badge{margin:0 var(--gutter) 12px;width:fit-content}

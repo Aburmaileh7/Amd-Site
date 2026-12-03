@@ -5,7 +5,7 @@
   "theme": "services_pro",
   "approved": false,
   "agency": "Amd web",
-  "data_source": "Google Maps (maps.json): name, address, phone, hours, rating 4.5/409, amenities, 16 reviews fetched (6 copied), photos",
+  "data_source": "البيانات من خرائط Google",
   "layout": {
     "hero": "full",
     "story": "stack"
@@ -89,37 +89,37 @@
     {
       "author": "Oska A.",
       "stars": 5,
-      "text": "I thoroughly recommend their Polishing and Ceramic services the shine on my cars is unbelievable and I always get complements! Do your car a favour and wash it at Dr Shine!",
+      "text": "I thoroughly recommend their Polishing and Ceramic services the shine on my cars is unbelievable and I always get complements!…",
       "source_ref": "ChZDSUhNMG9nS0VJQ0FnSUNnN2ZudE5nEAE"
     },
     {
       "author": "Mariano O.",
       "stars": 5,
-      "text": "Come here if you want a professional job, honest and direct. They care about all the small details, full of experience and great customer service. Dr. Shine is the place if you want a great result.",
+      "text": "Come here if you want a professional job, honest and direct. They care about all the small details, full of experience…",
       "source_ref": "Ci9DQUlRQUNvZENodHljRjlvT25BNVYzUmtha05vWm1FNGIyUmpRMTlTTjNSV2FYYxAB"
     },
     {
       "author": "Noor M.",
       "stars": 5,
-      "text": "First time at Dr Shine and definitely not the last ✨! I came in late but they still welcomed me warmly and took their time to give my car a perfect wash.",
+      "text": "First time at Dr Shine and definitely not the last ✨! I came in late but they still welcomed me warmly…",
       "source_ref": "Ci9DQUlRQUNvZENodHljRjlvT21JMVMwMUdZM2RDTW1Gb2JFeHdNazAwTm1ORWQzYxAB"
     },
     {
       "author": "Ahmed S.",
       "stars": 5,
-      "text": "Highly recommend this place if you are looking for a proper car wash. My car was very dusty and therefore I was worried about swirl marks, but they did a good and the results were amazing. This is now my go to car wash.",
+      "text": "…I was worried about swirl marks, but they did a good and the results were amazing. This is now my go to car wash.",
       "source_ref": "ChdDSUhNMG9nS0VJQ0FnSURQM051NWxBRRAB"
     },
     {
       "author": "Ebrahim H.",
       "stars": 5,
-      "text": "This is not a normal car wash, I consider it to be my car’s spa. I haven’t seen this level of care, cleanness and pampering provided to my car, even the shine my car maintains when dusty shows that these guys use premium materials. Try them once, you’ll love it.",
+      "text": "This is not a normal car wash, I consider it to be my car’s spa. I haven’t seen this level of care, cleanness and pampering…",
       "source_ref": "ChdDSUhNMG9nS0VJQ0FnSUN6d0stMTZRRRAB"
     },
     {
       "author": "Jenan A.",
       "stars": 5,
-      "text": "I took my car to Dr. Shine yesterday and was genuinely impressed by their outstanding service and friendly staff. I opted for the inside-out car wash, and the results were amazing, my seats looked brand new, and the car smelled incredibly fresh. Highly recommended!",
+      "text": "I opted for the inside-out car wash, and the results were amazing, my seats looked brand new, and the car smelled incredibly fresh.",
       "source_ref": "Ci9DQUlRQUNvZENodHljRjlvT25KNGJVVm1PVkpRTm1Kck1tOTJjQzFoZEMxUFIxRRAB"
     }
   ],
@@ -216,15 +216,18 @@
         "id": "exterior",
         "title": "غسيل خارجي",
         "tagline": "رغوة وغسيل باليد",
-        "image": "tunnel",
         "items": [
           {
             "name": "غسيل بالرغوة",
-            "desc": "Super Foam"
+            "desc": "غسيل خارجي بالرغوة الكثيفة."
           },
           {
             "name": "غسيل يدوي",
-            "desc": "Hand wash"
+            "desc": "غسيل باليد لخارج السيارة."
+          },
+          {
+            "name": "تنظيف أسفل السيارة",
+            "desc": "خدمة مدرجة على خرائط Google."
           }
         ]
       },
@@ -235,11 +238,15 @@
         "items": [
           {
             "name": "الغسيل من الداخل والخارج",
-            "desc": "Inside-out wash"
+            "desc": "تنظيف داخلي وخارجي معًا."
           },
           {
-            "name": "تنظيف المقاعد والمكنسة",
-            "desc": "Seats & vacuum"
+            "name": "تنظيف المقاعد",
+            "desc": "مقاعد كالجديدة كما كتبت زبونة."
+          },
+          {
+            "name": "مكنسة للسيارة",
+            "desc": "مكنسة متوفرة داخل الموقع."
           }
         ]
       },
@@ -249,16 +256,16 @@
         "tagline": "اللمعة التي يذكرها الزبائن",
         "items": [
           {
-            "name": "تلميع",
-            "desc": "Polishing"
+            "name": "التلميع",
+            "desc": "أوصى به زبائن كتبوا عن اللمعة."
           },
           {
-            "name": "غسيل بالسيراميك",
-            "desc": "Ceramic wash"
+            "name": "الغسيل بالسيراميك",
+            "desc": "خدمة سيراميك أوصى بها زبون."
           },
           {
             "name": "حماية الطلاء",
-            "desc": "Paint protection"
+            "desc": "حماية لطلاء السيارة."
           }
         ]
       },
@@ -269,11 +276,15 @@
         "items": [
           {
             "name": "تنظيف غرفة المحرك",
-            "desc": "Engine bay detailing"
+            "desc": "عناية بغرفة المحرك."
           },
           {
             "name": "تنظيف الدراجات النارية",
-            "desc": "Motorbikes"
+            "desc": "للدراجات النارية أيضًا."
+          },
+          {
+            "name": "العضوية",
+            "desc": "نظام عضوية للزبائن."
           }
         ]
       }
