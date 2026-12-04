@@ -8,22 +8,42 @@ import '@fontsource/ibm-plex-sans-arabic/latin-400.css';
 import '@fontsource/alexandria/arabic-500.css';
 import '@fontsource/alexandria/latin-500.css';
 
-const shots = import.meta.glob('../assets/partners/*.webp', { eager: true, query: '?url', import: 'default' });
+// Full-length mobile captures (390px wide); the phone screen shows 390×790 and scrolls through the rest.
+const shots = import.meta.glob('../assets/partners/*.webp', { eager: true, import: 'default' });
 const shot = (slug) => shots[`../assets/partners/${slug}.webp`];
+const SCREEN_H = 790;
+const scrollVars = (img) => {
+  const shift = img.height > SCREEN_H ? ((img.height - SCREEN_H) / img.height) * 100 : 0;
+  return `--shift:-${shift.toFixed(2)}%;--dur:${((img.height / SCREEN_H) * 1.7).toFixed(1)}s`;
+};
 
 const WA = '962791169401';
 const waText = encodeURIComponent('مرحبًا، أنا من وكالة تسويق وحاب أعرف أكثر عن مواقع المحلات باسم وكالتي.');
 const waLink = `https://wa.me/${WA}?text=${waText}`;
 
+const sectors = [
+  { id: 'all', label: 'الكل' },
+  { id: 'food', label: 'مطاعم وقهوة' },
+  { id: 'beauty', label: 'تجميل وصالونات' },
+  { id: 'health', label: 'عيادات ونوادي وتدريب' },
+  { id: 'cars', label: 'سيارات' }
+];
+
 const work = [
-  { slug: 'magma-kuwait', kind: 'فطور وكافيه', place: 'الكويت' },
-  { slug: 'al-rosha-bakery', kind: 'مخبز', place: 'مسقط' },
-  { slug: 'akiro-bakery', kind: 'مخبز وقهوة مختصة', place: 'الشارقة' },
-  { slug: 'sucre-de-nada', kind: 'حلويات', place: 'جدة' },
-  { slug: 'mj-restaurant', kind: 'مطعم', place: 'الكويت' },
-  { slug: 'dr-shine-bahrain', kind: 'عناية بالسيارات', place: 'البحرين' },
-  { slug: 'house-of-glam-bahrain', kind: 'صالون نسائي', place: 'المنامة' },
-  { slug: 'golden-scissors-saloon', kind: 'صالون حلاقة', place: 'قطر' }
+  { slug: 'magma-kuwait', sector: 'food', kind: 'فطور وكافيه', place: 'الكويت' },
+  { slug: 'al-rosha-bakery', sector: 'food', kind: 'مخبز', place: 'مسقط' },
+  { slug: 'akiro-bakery', sector: 'food', kind: 'مخبز وقهوة مختصة', place: 'الشارقة' },
+  { slug: 'sucre-de-nada', sector: 'food', kind: 'حلويات', place: 'جدة' },
+  { slug: 'mj-restaurant', sector: 'food', kind: 'مطعم', place: 'الكويت' },
+  { slug: 'dr-shine-bahrain', sector: 'cars', kind: 'عناية بالسيارات', place: 'البحرين' },
+  { slug: 'house-of-glam-bahrain', sector: 'beauty', kind: 'صالون نسائي', place: 'المنامة' },
+  { slug: 'golden-scissors-saloon', sector: 'beauty', kind: 'صالون حلاقة', place: 'قطر' },
+  { slug: 'asnani-plus-dental-clinics', sector: 'health', kind: 'عيادة أسنان', place: 'جدة' },
+  { slug: 'josephine-nails', sector: 'beauty', kind: 'صالون أظافر', place: 'دبي' },
+  { slug: 'jumo-coffee-roasters', sector: 'food', kind: 'قهوة مختصة', place: 'الكويت' },
+  { slug: 'kadin-spa', sector: 'beauty', kind: 'سبا منزلي', place: 'الكويت' },
+  { slug: 'qodwah-training-center', sector: 'health', kind: 'مركز تدريب', place: 'الرياض' },
+  { slug: 'shefit-gym-al-hamra', sector: 'health', kind: 'نادي رياضي نسائي', place: 'جدة' }
 ];
 ---
 <!doctype html>
@@ -86,15 +106,27 @@ const work = [
         <h2 id="work-title">نماذج من شغلنا</h2>
         <p class="sub">مواقع تجريبية بنيناها لمحلات حقيقية في الخليج من بياناتها العامة. اضغط على أي موقع لتشوفه كاملًا.</p>
       </div>
-      <ul class="grid wrap">
-        {work.map((w) => (
-          <li>
-            <a href={`/${w.slug}/`} target="_blank" rel="noopener" class="tile">
-              <img src={shot(w.slug)} alt={`واجهة موقع ${w.kind} في ${w.place}`} loading="lazy" width="390" height="790" />
-              <span class="tile__cap"><strong>{w.kind}</strong> · {w.place}</span>
-            </a>
-          </li>
+      <div class="filters wrap" role="group" aria-label="تصفية النماذج حسب القطاع" hidden>
+        {sectors.map((f, i) => (
+          <button type="button" class="chip" data-filter={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>
         ))}
+      </div>
+      <ul class="grid wrap">
+        {work.map((w) => {
+          const img = shot(w.slug);
+          return (
+            <li data-sector={w.sector}>
+              <a href={`/${w.slug}/`} target="_blank" rel="noopener" class="tile">
+                <span class="phone">
+                  <span class="phone__screen">
+                    <img src={img.src} alt={`واجهة موقع ${w.kind} في ${w.place}`} loading="lazy" width={img.width} height={img.height} style={scrollVars(img)} />
+                  </span>
+                </span>
+                <span class="tile__cap"><strong>{w.kind}</strong> · {w.place}<span class="tile__go" aria-hidden="true">شوف الموقع ↖</span></span>
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </section>
 
@@ -107,6 +139,34 @@ const work = [
   </main>
 
   <footer class="foot wrap"><span lang="en">Amd web</span> · مواقع للمحلات في الخليج</footer>
+<script>
+  // Sector filter chips (shown only when JS runs) + auto-scroll of the phone that sits in the middle of the screen on touch devices.
+  const filters = document.querySelector('.filters');
+  const items = [...document.querySelectorAll('.grid li')];
+  if (filters) {
+    filters.hidden = false;
+    filters.addEventListener('click', (e) => {
+      const btn = e.target.closest('.chip');
+      if (!btn) return;
+      const f = btn.dataset.filter;
+      filters.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === btn)));
+      items.forEach((li) => {
+        const show = f === 'all' || li.dataset.sector === f;
+        li.hidden = !show;
+        li.classList.remove('in');
+        if (show) { void li.offsetWidth; li.classList.add('in'); }
+      });
+    });
+  }
+  const touch = matchMedia('(hover: none)').matches;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (touch && !still && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => en.target.classList.toggle('play', en.isIntersecting));
+    }, { rootMargin: '-38% 0px -38% 0px' });
+    document.querySelectorAll('.tile').forEach((t) => io.observe(t));
+  }
+</script>
 </body>
 </html>
 
@@ -160,13 +220,32 @@ const work = [
 
   .work { padding-block: clamp(64px, 10vw, 110px); }
   .sub { color: var(--muted); margin: 12px 0 0; max-width: 40em; }
-  .grid { list-style: none; padding: 0; margin-top: 32px; display: grid; gap: 18px; grid-template-columns: repeat(2, 1fr); }
-  @media (min-width: 860px) { .grid { grid-template-columns: repeat(4, 1fr); gap: 24px; } }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .chip { font: inherit; font-size: .92rem; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: .45rem 1.05rem; cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+  .chip:hover { color: var(--ink); border-color: rgba(201, 169, 106, .5); }
+  .chip[aria-pressed="true"] { color: #0D0E11; background: var(--gold); border-color: var(--gold); }
+  .grid { list-style: none; padding: 0; margin-top: 32px; display: grid; gap: 28px 16px; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 860px) { .grid { grid-template-columns: repeat(4, 1fr); gap: 44px 28px; } }
+  .grid li[hidden] { display: none; }
+  .grid li.in { animation: tile-in .45s ease both; }
+  @keyframes tile-in { from { opacity: 0; transform: translateY(14px); } }
   .tile { display: block; text-decoration: none; }
-  .tile img { width: 100%; height: auto; aspect-ratio: 390 / 790; object-fit: cover; object-position: top; border-radius: 14px; border: 1px solid var(--line); transition: transform .25s, border-color .25s; }
-  .tile:hover img { transform: translateY(-4px); border-color: var(--gold); }
-  .tile__cap { display: block; margin-top: 10px; font-size: .92rem; color: var(--muted); }
+  .phone { display: block; position: relative; padding: 7px; border-radius: 30px; background: linear-gradient(160deg, #2a2d34, #121317 60%);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .07) inset, 0 24px 48px -20px rgba(0, 0, 0, .8); transition: transform .35s ease, box-shadow .35s ease; }
+  .phone::before { content: ""; position: absolute; z-index: 2; top: 14px; left: 50%; width: 28%; height: 9px; margin-left: -14%; border-radius: 9px; background: #0b0c0e; }
+  .phone__screen { display: block; position: relative; overflow: hidden; aspect-ratio: 390 / 790; border-radius: 23px; background: #1a1b1f; }
+  .phone__screen img { width: 100%; height: auto; transform: translateY(0); transition: transform .9s cubic-bezier(.3, .7, .3, 1); will-change: transform; }
+  .tile:hover .phone, .tile:focus-visible .phone, .tile.play .phone { transform: translateY(-6px); box-shadow: 0 0 0 1px rgba(201, 169, 106, .55) inset, 0 30px 60px -22px rgba(201, 169, 106, .35); }
+  .tile:hover .phone__screen img, .tile:focus-visible .phone__screen img, .tile.play .phone__screen img { transform: translateY(var(--shift)); transition: transform var(--dur) linear .25s; }
+  .tile__cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; margin-top: 14px; font-size: .92rem; color: var(--muted); }
   .tile__cap strong { color: var(--ink); font-weight: 500; }
+  .tile__go { color: var(--gold); font-size: .85rem; opacity: 0; transition: opacity .25s; }
+  .tile:hover .tile__go, .tile:focus-visible .tile__go, .tile.play .tile__go { opacity: 1; }
+  @media (hover: none) { .tile__go { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .phone, .phone__screen img, .grid li.in { transition: none !important; animation: none !important; }
+    .tile .phone__screen img { transform: none !important; }
+  }
 
   .final { text-align: center; padding-block: clamp(48px, 8vw, 88px); border-top: 1px solid var(--line); }
   .final h2 { font-size: clamp(1.7rem, 5vw, 2.6rem); }
